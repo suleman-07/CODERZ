@@ -1,0 +1,9 @@
+# Vite 8 requires Node ^20.19.0 (node:util styleText)
+[variables]
+NIXPACKS_NODE_VERSION = "20"
+
+[phases.install]
+cmds = ["npm ci --include=dev"]
+
+[phases.build]
+cmds = ["npm run build"]

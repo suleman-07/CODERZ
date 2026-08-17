@@ -1,0 +1,5 @@
+export { DashboardPage } from '@/features/projects/pages/DashboardPage'
+export { ProjectsPage } from '@/features/projects/pages/ProjectsPage'
+export { ProjectWorkspacePage } from '@/features/projects/pages/ProjectWorkspacePage'
+export { AppSidebar } from '@/features/projects/components/AppSidebar'
+export { CommandPalette } from '@/features/projects/components/CommandPalette'

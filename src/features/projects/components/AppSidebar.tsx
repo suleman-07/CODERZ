@@ -1,6 +1,5 @@
 import { Link, NavLink, useSearchParams } from 'react-router-dom'
 import {
-  Bell,
   ChevronsLeft,
   ChevronsRight,
   Database,
@@ -154,17 +153,6 @@ export function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
         )}
 
         <div className="app-sidebar__utility">
-          <button
-            type="button"
-            className="app-sidebar__util-btn"
-            title="Inbox"
-          >
-            <Bell size={16} aria-hidden="true" />
-            <span className="app-sidebar__text">Inbox</span>
-            <i className="app-sidebar__badge" aria-label="2 unread">
-              2
-            </i>
-          </button>
           <NavLink
             to="/app/settings"
             className={({ isActive }) =>

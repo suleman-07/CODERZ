@@ -7,6 +7,7 @@ import {
   Globe,
   LayoutDashboard,
   LayoutTemplate,
+  LifeBuoy,
   Plug,
   Settings,
   Sparkles,
@@ -121,6 +122,17 @@ export function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
         >
           <Users size={17} aria-hidden="true" />
           <span className="app-sidebar__text">Team</span>
+        </NavLink>
+
+        <NavLink
+          to="/app/support"
+          className={({ isActive }) =>
+            cn('app-sidebar__link', isActive && 'is-active')
+          }
+          title="Help & Support"
+        >
+          <LifeBuoy size={17} aria-hidden="true" />
+          <span className="app-sidebar__text">Help & Support</span>
         </NavLink>
       </nav>
 

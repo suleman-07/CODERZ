@@ -575,67 +575,32 @@ export function SettingsPage() {
           )}
 
           {section === 'appearance' && (
-            <div className="settings-stack">
-              <div className="settings-card">
-                <p className="settings-label">Theme</p>
-                <div className="settings-choice-grid">
-                  {(
-                    [
-                      ['light', 'Light'],
-                      ['system', 'System'],
-                      ['dark', 'Dark'],
-                    ] as const
-                  ).map(([value, label]) => (
-                    <button
-                      key={value}
-                      type="button"
-                      className={cn(
-                        'settings-choice',
-                        draft.appearance.theme === value && 'is-active',
-                      )}
-                      onClick={() =>
-                        setDraft((prev) => ({
-                          ...prev,
-                          appearance: { ...prev.appearance, theme: value },
-                        }))
-                      }
-                    >
-                      <span
-                        className={`settings-choice__swatch settings-choice__swatch--${value}`}
-                      />
-                      {label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="settings-card">
-                <p className="settings-label">Density</p>
-                <div className="settings-choice-grid settings-choice-grid--2">
-                  {(
-                    [
-                      ['comfortable', 'Comfortable'],
-                      ['compact', 'Compact'],
-                    ] as const
-                  ).map(([value, label]) => (
-                    <button
-                      key={value}
-                      type="button"
-                      className={cn(
-                        'settings-choice',
-                        draft.appearance.density === value && 'is-active',
-                      )}
-                      onClick={() =>
-                        setDraft((prev) => ({
-                          ...prev,
-                          appearance: { ...prev.appearance, density: value },
-                        }))
-                      }
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
+            <div className="settings-card">
+              <p className="settings-label">Density</p>
+              <div className="settings-choice-grid settings-choice-grid--2">
+                {(
+                  [
+                    ['comfortable', 'Comfortable'],
+                    ['compact', 'Compact'],
+                  ] as const
+                ).map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    className={cn(
+                      'settings-choice',
+                      draft.appearance.density === value && 'is-active',
+                    )}
+                    onClick={() =>
+                      setDraft((prev) => ({
+                        ...prev,
+                        appearance: { ...prev.appearance, density: value },
+                      }))
+                    }
+                  >
+                    {label}
+                  </button>
+                ))}
               </div>
             </div>
           )}
@@ -853,25 +818,29 @@ export function SettingsPage() {
                   ))}
                 </div>
               </div>
+            </div>
+          )}
 
-              <div className="settings-card settings-card--danger">
-                <div className="settings-row">
-                  <div>
-                    <strong>Delete account</strong>
-                    <p>Permanently remove your workspace and project data.</p>
-                  </div>
-                  <button
-                    type="button"
-                    className="settings-btn settings-btn--danger"
-                    onClick={() => {
-                      setError('')
-                      setModal('delete')
-                    }}
-                  >
-                    <Trash2 size={15} aria-hidden="true" />
-                    Delete
-                  </button>
+          {section === 'delete-account' && (
+            <div className="settings-card settings-card--danger">
+              <div className="settings-row">
+                <div>
+                  <strong>Delete this account</strong>
+                  <p>
+                    This removes your profile, projects, and workspace data. This cannot be undone.
+                  </p>
                 </div>
+                <button
+                  type="button"
+                  className="settings-btn settings-btn--danger"
+                  onClick={() => {
+                    setError('')
+                    setModal('delete')
+                  }}
+                >
+                  <Trash2 size={15} aria-hidden="true" />
+                  Delete
+                </button>
               </div>
             </div>
           )}

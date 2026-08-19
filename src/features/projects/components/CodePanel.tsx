@@ -308,8 +308,8 @@ export function CodePanel({ projectName }: CodePanelProps) {
           key={file.id}
           type="button"
           className={cn(
-            'code-panel__file',
-            activeId === file.id && 'is-active',
+            'flex w-full cursor-pointer items-center gap-[7px] rounded-[7px] border-0 bg-transparent px-2 py-1.5 text-left text-12.5 text-[#344054] hover:bg-[#f2f4f7] hover:text-[#101828]',
+            activeId === file.id && 'bg-[#efe9ff] text-[#5b35d5]',
           )}
           style={{ paddingLeft: 10 + depth * 12 }}
           onClick={() => openFile(file.id)}
@@ -322,10 +322,10 @@ export function CodePanel({ projectName }: CodePanelProps) {
 
     const open = expanded.has(node.id)
     return (
-      <div key={node.id} className="code-panel__folder">
+      <div key={node.id}>
         <button
           type="button"
-          className="code-panel__folder-btn"
+          className="flex w-full cursor-pointer items-center gap-[7px] rounded-[7px] border-0 bg-transparent px-2 py-1.5 text-left text-12.5 font-650 text-[#667085] hover:bg-[#f2f4f7] hover:text-[#101828]"
           style={{ paddingLeft: 10 + depth * 12 }}
           onClick={() => toggleFolder(node.id)}
         >
@@ -341,29 +341,30 @@ export function CodePanel({ projectName }: CodePanelProps) {
   }
 
   return (
-    <div className="code-panel">
-      <aside className="code-panel__sidebar">
-        <div className="code-panel__search">
+    <div className="grid min-h-0 flex-1 grid-cols-[240px_minmax(0,1fr)] bg-white text-[#101828] max-960:grid-cols-1">
+      <aside className="flex min-h-0 flex-col border-r border-[#eaecf0] bg-[#f9fafb] max-960:max-h-[220px] max-960:border-r-0 max-960:border-b max-960:border-[#eaecf0]">
+        <div className="m-2.5 flex h-[34px] items-center gap-2 rounded-[9px] border border-[#eaecf0] bg-white px-2.5 text-[#667085]">
           <Search size={14} aria-hidden="true" />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search files…"
+            className="w-full border-0 bg-transparent text-12.5 text-[#101828] outline-none placeholder:text-[#98a2b3]"
           />
         </div>
 
-        <div className="code-panel__tree">
+        <div className="min-h-0 flex-1 overflow-auto px-1.5 pb-2.5 pt-1">
           {filteredFiles ? (
             filteredFiles.length === 0 ? (
-              <p className="code-panel__empty">No files match</p>
+              <p className="px-2.5 py-4 text-center text-12.5 text-[#98a2b3]">No files match</p>
             ) : (
               filteredFiles.map((file) => (
                 <button
                   key={file.id}
                   type="button"
                   className={cn(
-                    'code-panel__file',
-                    activeId === file.id && 'is-active',
+                    'flex w-full cursor-pointer items-center gap-[7px] rounded-[7px] border-0 bg-transparent px-2 py-1.5 text-left text-12.5 text-[#344054] hover:bg-[#f2f4f7] hover:text-[#101828]',
+                    activeId === file.id && 'bg-[#efe9ff] text-[#5b35d5]',
                   )}
                   onClick={() => openFile(file.id)}
                 >
@@ -377,14 +378,21 @@ export function CodePanel({ projectName }: CodePanelProps) {
           )}
         </div>
 
-        <button type="button" className="code-panel__download-all">
+        <button
+          type="button"
+          className="mx-2.5 mb-3 mt-2 inline-flex h-[34px] cursor-pointer items-center justify-center gap-[7px] rounded-[9px] border border-[#eaecf0] bg-white text-12.5 font-650 text-[#344054] hover:bg-[#f2f4f7] hover:text-[#101828]"
+        >
           <Download size={14} aria-hidden="true" />
           Download codebase
         </button>
       </aside>
 
-      <div className="code-panel__main">
-        <div className="code-panel__tabs" role="tablist" aria-label="Open files">
+      <div className="flex min-h-0 min-w-0 flex-col">
+        <div
+          className="flex gap-0.5 overflow-x-auto border-b border-[#eaecf0] bg-[#f9fafb] px-2"
+          role="tablist"
+          aria-label="Open files"
+        >
           {openTabs.map((id) => {
             const file = files.find((item) => item.id === id)
             if (!file) return null
@@ -392,8 +400,8 @@ export function CodePanel({ projectName }: CodePanelProps) {
               <div
                 key={id}
                 className={cn(
-                  'code-panel__tab',
-                  activeId === id && 'is-active',
+                  'inline-flex items-center gap-0.5 border-b-2 border-transparent',
+                  activeId === id && 'border-b-brand bg-white',
                 )}
               >
                 <button
@@ -401,6 +409,10 @@ export function CodePanel({ projectName }: CodePanelProps) {
                   role="tab"
                   aria-selected={activeId === id}
                   onClick={() => setActiveId(id)}
+                  className={cn(
+                    'inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap border-0 bg-transparent py-2.5 pl-2.5 pr-2 text-12.5 font-semibold text-[#667085]',
+                    activeId === id && 'text-[#101828]',
+                  )}
                 >
                   <FileCode2 size={12} aria-hidden="true" />
                   {file.name}
@@ -408,7 +420,7 @@ export function CodePanel({ projectName }: CodePanelProps) {
                 {openTabs.length > 1 ? (
                   <button
                     type="button"
-                    className="code-panel__tab-close"
+                    className="mr-1.5 h-5 w-5 cursor-pointer rounded-[5px] border-0 bg-transparent text-sm leading-none text-[#98a2b3] hover:bg-[#f2f4f7] hover:text-[#344054]"
                     aria-label={`Close ${file.name}`}
                     onClick={() => closeTab(id)}
                   >
@@ -420,28 +432,44 @@ export function CodePanel({ projectName }: CodePanelProps) {
           })}
         </div>
 
-        <div className="code-panel__toolbar">
-          <code>{activeFile.path}</code>
-          <div className="code-panel__toolbar-actions">
-            <button type="button" onClick={copyFile}>
+        <div className="flex items-center justify-between gap-3 border-b border-[#eaecf0] bg-white px-3 py-2">
+          <code className="font-mono text-[12px] text-[#667085]">{activeFile.path}</code>
+          <div className="flex gap-1.5">
+            <button
+              type="button"
+              onClick={copyFile}
+              className="inline-flex h-7 cursor-pointer items-center gap-[5px] rounded-[7px] border border-[#eaecf0] bg-white px-[9px] text-[12px] font-650 text-[#344054] hover:bg-[#f2f4f7] hover:text-[#101828]"
+            >
               {copied ? <Check size={13} /> : <Copy size={13} />}
               {copied ? 'Copied' : 'Copy'}
             </button>
-            <button type="button">
+            <button
+              type="button"
+              className="inline-flex h-7 cursor-pointer items-center gap-[5px] rounded-[7px] border border-[#eaecf0] bg-white px-[9px] text-[12px] font-650 text-[#344054] hover:bg-[#f2f4f7] hover:text-[#101828]"
+            >
               <Download size={13} />
               Download
             </button>
           </div>
         </div>
 
-        <div className="code-panel__editor" role="region" aria-label={activeFile.name}>
-          <div className="code-panel__gutter" aria-hidden="true">
+        <div
+          className="grid min-h-0 flex-1 grid-cols-[auto_minmax(0,1fr)] overflow-auto bg-white"
+          role="region"
+          aria-label={activeFile.name}
+        >
+          <div
+            className="flex flex-col bg-[#fcfcfd] py-4 pl-3 pr-0 text-right font-mono text-12.5 leading-[1.65] text-[#98a2b3] select-none border-r border-[#f2f4f7]"
+            aria-hidden="true"
+          >
             {lines.map((_, index) => (
-              <span key={index}>{index + 1}</span>
+              <span key={index} className="min-w-[2.5ch] pl-2 pr-3">
+                {index + 1}
+              </span>
             ))}
           </div>
-          <pre className="code-panel__source">
-            <code>{activeFile.content}</code>
+          <pre className="m-0 overflow-visible whitespace-pre px-[18px] py-4 font-mono text-12.5 leading-[1.65] text-[#101828]">
+            <code className="font-[inherit]">{activeFile.content}</code>
           </pre>
         </div>
       </div>

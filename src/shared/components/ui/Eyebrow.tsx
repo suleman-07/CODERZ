@@ -9,7 +9,13 @@ interface EyebrowProps {
 
 export function Eyebrow({ children, className, centered = false }: EyebrowProps) {
   return (
-    <div className={cn('eyebrow', centered && 'text-center', className)}>
+    <div
+      className={cn(
+        'mb-[14px] text-[13px] font-semibold text-brand',
+        centered && 'text-center',
+        className,
+      )}
+    >
       {children}
     </div>
   )

@@ -6,6 +6,15 @@ import { SupportState } from '@/features/support/components/SupportState'
 import { useSupport } from '@/features/support/hooks/useSupport'
 import { useSettings } from '@/features/settings/hooks/useSettings'
 import type { CreateTicketDraft } from '@/features/support/types'
+import {
+  pageEyebrow,
+  pageHeader,
+  pageLead,
+  pageTitle,
+  settingsBannerError,
+  settingsBtnGhost,
+  supportPage,
+} from '@/features/settings/lib/tw'
 
 export function CreateTicketPage() {
   const navigate = useNavigate()
@@ -32,16 +41,16 @@ export function CreateTicketPage() {
   }
 
   return (
-    <div className="support-page">
-      <header className="support-page__header">
+    <div className={supportPage}>
+      <header className={pageHeader}>
         <div>
-          <p className="support-page__eyebrow">Help</p>
-          <h1>Create ticket</h1>
-          <p className="support-page__lead">
+          <p className={pageEyebrow}>Help</p>
+          <h1 className={pageTitle}>Create ticket</h1>
+          <p className={pageLead}>
             Tell us what you need help with. We typically reply within one business day.
           </p>
         </div>
-        <Link to="/app/support" className="settings-btn settings-btn--ghost">
+        <Link to="/app/support" className={settingsBtnGhost}>
           <ArrowLeft size={15} aria-hidden="true" />
           Back to tickets
         </Link>
@@ -68,7 +77,7 @@ export function CreateTicketPage() {
       {status === 'ready' ? (
         <>
           {submitError ? (
-            <div className="settings-banner is-error" role="alert">
+            <div className={settingsBannerError} role="alert">
               {submitError}
             </div>
           ) : null}

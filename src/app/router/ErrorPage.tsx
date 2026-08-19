@@ -1,4 +1,6 @@
 import { isRouteErrorResponse, useRouteError } from 'react-router-dom'
+import { cn } from '@/shared/lib/cn'
+import { btn, btnPrimary } from '@/shared/lib/tw'
 
 export function ErrorPage() {
   const error = useRouteError()
@@ -17,12 +19,10 @@ export function ErrorPage() {
   }
 
   return (
-    <main className="page" style={{ padding: '80px 24px', textAlign: 'center' }}>
-      <h1 style={{ fontSize: '28px', fontWeight: 600, marginBottom: '12px' }}>
-        {title}
-      </h1>
-      <p style={{ color: 'var(--muted)', marginBottom: '24px' }}>{message}</p>
-      <a href="/" className="btn btn-primary">
+    <main className="w-full overflow-x-clip bg-canvas px-6 py-20 text-center">
+      <h1 className="mb-3 text-[28px] font-semibold">{title}</h1>
+      <p className="mb-6 text-muted">{message}</p>
+      <a href="/" className={cn(btn, btnPrimary)}>
         Back to home
       </a>
     </main>

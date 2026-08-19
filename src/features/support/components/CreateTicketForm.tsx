@@ -5,6 +5,17 @@ import {
   TICKET_PRIORITIES,
 } from '@/features/support/constants/tickets'
 import type { CreateTicketDraft, TicketCategory, TicketPriority } from '@/features/support/types'
+import {
+  settingsBannerError,
+  settingsBtnGhost,
+  settingsCard,
+  settingsField,
+  settingsInput,
+  settingsSave,
+  settingsSelect,
+  settingsStack,
+  settingsTextarea,
+} from '@/features/settings/lib/tw'
 
 interface CreateTicketFormProps {
   submitting: boolean
@@ -39,17 +50,18 @@ export function CreateTicketForm({
   }
 
   return (
-    <form className="settings-stack" onSubmit={handleSubmit} noValidate>
+    <form className={settingsStack} onSubmit={handleSubmit} noValidate>
       {error ? (
-        <div className="settings-banner is-error" role="alert">
+        <div className={settingsBannerError} role="alert">
           {error}
         </div>
       ) : null}
 
-      <div className="settings-card">
-        <label className="settings-field">
+      <div className={settingsCard}>
+        <label className={settingsField}>
           <span>Subject</span>
           <input
+            className={settingsInput}
             value={draft.subject}
             placeholder="Short summary of the issue"
             onChange={(event) =>
@@ -58,10 +70,11 @@ export function CreateTicketForm({
           />
         </label>
 
-        <div className="settings-field-grid">
-          <label className="settings-field">
+        <div className="grid grid-cols-2 gap-3 max-900:grid-cols-1">
+          <label className={settingsField}>
             <span>Category</span>
             <select
+              className={settingsSelect}
               value={draft.category}
               onChange={(event) =>
                 setDraft((prev) => ({
@@ -78,9 +91,10 @@ export function CreateTicketForm({
             </select>
           </label>
 
-          <label className="settings-field">
+          <label className={settingsField}>
             <span>Priority</span>
             <select
+              className={settingsSelect}
               value={draft.priority}
               onChange={(event) =>
                 setDraft((prev) => ({
@@ -98,9 +112,10 @@ export function CreateTicketForm({
           </label>
         </div>
 
-        <label className="settings-field">
+        <label className={settingsField}>
           <span>Description</span>
           <textarea
+            className={settingsTextarea}
             rows={6}
             value={draft.description}
             placeholder="What happened, what you expected, and any steps to reproduce."
@@ -111,16 +126,16 @@ export function CreateTicketForm({
         </label>
       </div>
 
-      <div className="support-form__actions">
+      <div className="flex justify-end gap-2">
         <button
           type="button"
-          className="settings-btn settings-btn--ghost"
+          className={settingsBtnGhost}
           onClick={onCancel}
           disabled={submitting}
         >
           Cancel
         </button>
-        <button type="submit" className="settings-save" disabled={submitting}>
+        <button type="submit" className={settingsSave} disabled={submitting}>
           {submitting ? 'Submitting…' : 'Submit ticket'}
         </button>
       </div>

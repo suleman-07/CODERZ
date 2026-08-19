@@ -4,6 +4,14 @@ import { getInitials } from '@/features/settings/constants/defaults'
 import { formatTicketDateTime } from '@/features/support/lib/format'
 import type { SupportTicket } from '@/features/support/types'
 import { cn } from '@/shared/lib/cn'
+import {
+  settingsBannerError,
+  settingsCard,
+  settingsField,
+  settingsSave,
+  settingsStack,
+  settingsTextarea,
+} from '@/features/settings/lib/tw'
 
 interface TicketThreadProps {
   ticket: SupportTicket
@@ -38,8 +46,8 @@ export function TicketThread({
   }
 
   return (
-    <div className="settings-stack">
-      <div className="settings-card support-thread">
+    <div className={settingsStack}>
+      <div className={`${settingsCard} gap-[14px]`}>
         {ticket.messages.map((message) => {
           const isSupport = message.author === 'support'
           const name = isSupport ? message.authorName : userName
@@ -48,30 +56,45 @@ export function TicketThread({
           return (
             <article
               key={message.id}
-              className={cn(
-                'support-message',
-                isSupport && 'support-message--support',
-              )}
+              className={cn('flex items-start gap-3', isSupport && 'group/support')}
             >
               {isSupport ? (
-                <span className="support-message__avatar support-message__avatar--brand" aria-hidden="true">
+                <span
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-[11px] bg-lavender text-base font-bold text-brand-dark"
+                  aria-hidden="true"
+                >
                   ⁂
                 </span>
               ) : userAvatar ? (
-                <img className="support-message__avatar" src={userAvatar} alt="" />
+                <img
+                  className="inline-flex size-9 shrink-0 rounded-[11px] object-cover"
+                  src={userAvatar}
+                  alt=""
+                />
               ) : (
-                <span className="support-message__avatar" aria-hidden="true">
+                <span
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-[11px] bg-[linear-gradient(145deg,#1f2a44,#0e1b3d)] text-[11px] font-bold text-white"
+                  aria-hidden="true"
+                >
                   {initials}
                 </span>
               )}
-              <div className="support-message__body">
-                <header>
-                  <strong>{name}</strong>
-                  <time dateTime={message.createdAt}>
+              <div
+                className={cn(
+                  'min-w-0 flex-1 rounded-[14px] border border-line bg-soft px-[14px] py-3 dark:border-line dark:bg-[#121a2b]',
+                  isSupport &&
+                    'border-[#e7e0ff] bg-[#faf8ff] dark:border-[rgba(109,75,240,0.28)] dark:bg-[rgba(109,75,240,0.12)]',
+                )}
+              >
+                <header className="mb-1.5 flex items-baseline justify-between gap-3 max-900:flex-col max-900:gap-0.5">
+                  <strong className="text-[13px] text-ink">{name}</strong>
+                  <time className="whitespace-nowrap text-xs text-muted" dateTime={message.createdAt}>
                     {formatTicketDateTime(message.createdAt)}
                   </time>
                 </header>
-                <p>{message.body}</p>
+                <p className="whitespace-pre-wrap text-[13.5px] leading-[1.55] text-body">
+                  {message.body}
+                </p>
               </div>
             </article>
           )
@@ -79,15 +102,16 @@ export function TicketThread({
       </div>
 
       {canReply ? (
-        <form className="settings-card" onSubmit={handleSend}>
+        <form className={settingsCard} onSubmit={handleSend}>
           {error ? (
-            <div className="settings-banner is-error" role="alert">
+            <div className={settingsBannerError} role="alert">
               {error}
             </div>
           ) : null}
-          <label className="settings-field">
+          <label className={settingsField}>
             <span>Reply</span>
             <textarea
+              className={settingsTextarea}
               rows={4}
               value={reply}
               placeholder="Add more detail or a follow-up question…"
@@ -97,16 +121,22 @@ export function TicketThread({
               }}
             />
           </label>
-          <div className="support-form__actions">
-            <button type="submit" className="settings-save" disabled={sending}>
+          <div className="flex justify-end gap-2">
+            <button type="submit" className={settingsSave} disabled={sending}>
               <Send size={14} aria-hidden="true" />
               {sending ? 'Sending…' : 'Send reply'}
             </button>
           </div>
         </form>
       ) : (
-        <div className="support-state support-state--compact" role="status">
-          <p>This ticket is {ticket.status === 'resolved' ? 'resolved' : 'closed'} and no longer accepts replies.</p>
+        <div
+          className="grid justify-items-center gap-2 rounded-[18px] border border-solid border-line bg-soft px-[18px] py-[18px] text-center dark:border-line dark:bg-[#121a2b]"
+          role="status"
+        >
+          <p className="max-w-[42ch] text-[13.5px] leading-[1.5] text-muted">
+            This ticket is {ticket.status === 'resolved' ? 'resolved' : 'closed'} and no longer
+            accepts replies.
+          </p>
         </div>
       )}
     </div>

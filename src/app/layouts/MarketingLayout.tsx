@@ -6,7 +6,7 @@ import { Outlet } from 'react-router-dom'
  */
 export function MarketingLayout() {
   return (
-    <div className="page" id="top">
+    <div className="w-full overflow-x-clip bg-canvas" id="top">
       <Outlet />
     </div>
   )

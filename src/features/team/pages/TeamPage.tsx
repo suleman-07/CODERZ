@@ -143,17 +143,42 @@ export function TeamPage() {
     }
   }
 
+  const teamField =
+    'grid gap-1.5 [&>span]:text-[12.5px] [&>span]:font-650 [&>span]:text-ink'
+  const teamControl =
+    'h-11 w-full rounded-[11px] border border-line bg-white px-3 font-[inherit] text-[13.5px] text-ink focus:border-[rgba(109,75,240,0.45)] focus:shadow-[0_0_0_3px_var(--lavender-glow)] focus:outline-none'
+  const teamItem =
+    'grid grid-cols-[auto_1fr_auto_auto] items-center gap-3 border-b border-line px-4 py-[14px] last:border-b-0 hover:bg-[#fbfaff] max-820:grid-cols-[auto_1fr_auto]'
+  const teamAvatar =
+    'inline-flex size-10 items-center justify-center rounded-brand object-cover text-xs font-bold text-white'
+  const teamAvatarNavy = `${teamAvatar} bg-[linear-gradient(145deg,#1f2a44,#0e1b3d)]`
+  const teamAvatarWarm = `${teamAvatar} bg-[linear-gradient(145deg,#f7b955,#f79009)]`
+  const teamBody =
+    'min-w-0 [&_strong]:flex [&_strong]:items-center [&_strong]:gap-2 [&_strong]:text-sm [&_strong]:text-ink [&_strong_em]:rounded-full [&_strong_em]:bg-lavender [&_strong_em]:px-[7px] [&_strong_em]:py-0.5 [&_strong_em]:text-[11px] [&_strong_em]:font-bold [&_strong_em]:not-italic [&_strong_em]:text-brand-dark [&_p]:mt-0.5 [&_p]:truncate [&_p]:text-[12.5px] [&_p]:text-muted'
+  const teamActions =
+    'inline-flex items-center justify-end gap-1.5 max-820:col-span-full max-820:justify-start'
+  const teamActionBtn =
+    'inline-flex h-[34px] cursor-pointer items-center gap-[5px] rounded-[9px] border border-line bg-white px-2.5 text-xs font-650 text-ink hover:border-[#ddd4ff] hover:bg-lavender hover:text-brand-dark'
+  const teamDangerBtn =
+    'inline-flex h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-[9px] border border-line bg-white p-0 text-muted hover:border-[#fecdca] hover:bg-[#fef3f2] hover:text-[#b42318]'
+  const teamList =
+    'm-0 list-none overflow-hidden rounded-[16px] border border-line bg-white p-0'
+  const teamBlockHead =
+    'mb-3 flex items-center gap-2 [&_h2]:text-base [&_h2]:tracking-[-0.02em] [&_h2]:text-ink [&_span]:inline-flex [&_span]:h-[22px] [&_span]:min-w-[22px] [&_span]:items-center [&_span]:justify-center [&_span]:rounded-full [&_span]:bg-lavender [&_span]:px-[7px] [&_span]:text-[11.5px] [&_span]:font-bold [&_span]:text-brand-dark'
+
   return (
-    <div className="team-page">
-      <header className="team-page__header">
+    <div className="mx-auto max-w-[920px] px-7 pb-[72px] pt-9 max-820:px-4 max-820:pb-16 max-820:pt-7">
+      <header className="mb-[22px] flex items-end justify-between gap-5 max-820:flex-col max-820:items-start">
         <div>
-          <p className="team-page__eyebrow">Collaboration</p>
-          <h1>Team</h1>
-          <p className="team-page__lead">
+          <p className="mb-2 text-xs font-bold tracking-[0.04em] uppercase text-brand">
+            Collaboration
+          </p>
+          <h1 className="text-[clamp(28px,3.5vw,36px)] tracking-[-0.03em] text-ink">Team</h1>
+          <p className="mt-2 max-w-[46ch] text-[15px] leading-[1.5] text-body">
             Invite teammates to build, review, and ship Flokana projects together.
           </p>
         </div>
-        <div className="team-page__meta">
+        <div className="flex shrink-0 gap-[14px] text-[13px] text-muted [&_strong]:font-bold [&_strong]:text-ink">
           <span>
             <strong>{team.members.length}</strong> members
           </span>
@@ -165,19 +190,25 @@ export function TeamPage() {
 
       {(error || notice) && (
         <div
-          className={cn('team-banner', error ? 'is-error' : 'is-success')}
+          className={cn(
+            'mb-[14px] rounded-[11px] px-3 py-2.5 text-[13px] font-[550]',
+            error
+              ? 'border border-[#fecdca] bg-[#fef3f2] text-[#b42318]'
+              : 'border border-[#abefc6] bg-[#ecfdf3] text-[#027a48]',
+          )}
           role="status"
         >
           {error || notice}
         </div>
       )}
 
-      <section className="team-composer">
-        <form className="team-composer__form" onSubmit={handleInvite}>
-          <div className="team-composer__fields">
-            <label className="team-field">
+      <section className="rounded-[18px] border border-[#e7e0ff] bg-[radial-gradient(180px_90px_at_100%_0%,rgba(230,75,180,0.1),transparent_70%),#fff] p-[18px] shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
+        <form onSubmit={handleInvite}>
+          <div className="grid grid-cols-[1fr_150px_auto] items-end gap-2.5 max-820:grid-cols-1">
+            <label className={teamField}>
               <span>Email</span>
               <input
+                className={teamControl}
                 type="email"
                 value={email}
                 placeholder="teammate@company.com"
@@ -187,9 +218,10 @@ export function TeamPage() {
                 }}
               />
             </label>
-            <label className="team-field team-field--role">
+            <label className={teamField}>
               <span>Role</span>
               <select
+                className={teamControl}
                 value={role}
                 onChange={(event) =>
                   setRole(event.target.value as Exclude<TeamRole, 'owner'>)
@@ -202,21 +234,32 @@ export function TeamPage() {
                 ))}
               </select>
             </label>
-            <button type="submit" className="team-composer__submit">
+            <button
+              type="submit"
+              className="inline-flex h-11 cursor-pointer items-center justify-center gap-[7px] whitespace-nowrap rounded-[11px] border-0 bg-brand-grad px-4 text-[13.5px] font-650 text-white hover:brightness-[1.03]"
+            >
               <MailPlus size={16} aria-hidden="true" />
               Send invite
             </button>
           </div>
         </form>
 
-        <div className="team-composer__link">
+        <div className="mt-[14px] flex items-center justify-between gap-3 border-t border-[#efeafc] pt-[14px] max-820:flex-col max-820:items-stretch">
           <div>
-            <span>Or share invite link</span>
-            <code title={inviteLink}>{inviteLink}</code>
+            <span className="block text-xs font-650 text-ink">Or share invite link</span>
+            <code
+              className="mt-[3px] block max-w-[520px] overflow-hidden text-ellipsis whitespace-nowrap font-mono text-xs text-muted max-820:max-w-full"
+              title={inviteLink}
+            >
+              {inviteLink}
+            </code>
           </div>
           <button
             type="button"
-            className={cn('team-copy', copied && 'is-copied')}
+            className={cn(
+              'inline-flex h-[34px] shrink-0 cursor-pointer items-center gap-1.5 rounded-[9px] border border-line bg-white px-3 text-[12.5px] font-650 text-ink hover:border-[#ddd4ff] hover:bg-lavender hover:text-brand-dark',
+              copied && 'border-[#abefc6] bg-[#ecfdf3] text-[#027a48]',
+            )}
             onClick={copyLink}
           >
             {copied ? <Check size={14} /> : <Copy size={14} />}
@@ -226,32 +269,41 @@ export function TeamPage() {
       </section>
 
       {pendingInvites.length > 0 && (
-        <section className="team-block">
-          <div className="team-block__head">
+        <section className="mt-7">
+          <div className={teamBlockHead}>
             <h2>Pending invites</h2>
             <span>{pendingInvites.length}</span>
           </div>
-          <ul className="team-list">
+          <ul className={teamList}>
             {pendingInvites.map((invite) => (
-              <li key={invite.id} className="team-item team-item--pending">
-                <span className="team-item__avatar team-item__avatar--warm">
+              <li
+                key={invite.id}
+                className={`${teamItem} bg-[linear-gradient(90deg,#fffaf3,#fff)]`}
+              >
+                <span className={teamAvatarWarm}>
                   {getInitials(invite.email)}
                 </span>
-                <div className="team-item__body">
+                <div className={teamBody}>
                   <strong>{invite.email}</strong>
                   <p>
                     {ROLE_LABELS[invite.role]} · {formatDate(invite.invitedAt)}
                   </p>
                 </div>
-                <span className="team-item__badge">Pending</span>
-                <div className="team-item__actions">
-                  <button type="button" onClick={() => resendInvite(invite.id)}>
+                <span className="inline-flex h-7 items-center rounded-full border border-[#f9e4c4] bg-[#fffaeb] px-2.5 text-xs font-650 text-[#b54708]">
+                  Pending
+                </span>
+                <div className={teamActions}>
+                  <button
+                    type="button"
+                    className={teamActionBtn}
+                    onClick={() => resendInvite(invite.id)}
+                  >
                     <RefreshCw size={14} />
                     Resend
                   </button>
                   <button
                     type="button"
-                    className="is-danger"
+                    className={teamDangerBtn}
                     onClick={() => revokeInvite(invite.id)}
                     aria-label={`Revoke ${invite.email}`}
                   >
@@ -264,12 +316,12 @@ export function TeamPage() {
         </section>
       )}
 
-      <section className="team-block">
-        <div className="team-block__head">
+      <section className="mt-7">
+        <div className={teamBlockHead}>
           <h2>Members</h2>
           <span>{team.members.length}</span>
         </div>
-        <ul className="team-list">
+        <ul className={teamList}>
           {team.members.map((member) => {
             const isOwner = member.role === 'owner'
             const isYou = member.email === settings.profile.email
@@ -279,15 +331,13 @@ export function TeamPage() {
               : member.avatarDataUrl
 
             return (
-              <li key={member.id} className="team-item">
+              <li key={member.id} className={teamItem}>
                 {avatar ? (
-                  <img className="team-item__avatar" src={avatar} alt="" />
+                  <img className={teamAvatarNavy} src={avatar} alt="" />
                 ) : (
-                  <span className="team-item__avatar">
-                    {getInitials(displayName)}
-                  </span>
+                  <span className={teamAvatarNavy}>{getInitials(displayName)}</span>
                 )}
-                <div className="team-item__body">
+                <div className={teamBody}>
                   <strong>
                     {displayName}
                     {isYou ? <em>You</em> : null}
@@ -296,12 +346,12 @@ export function TeamPage() {
                 </div>
 
                 {isOwner ? (
-                  <span className="team-item__badge team-item__badge--role">
+                  <span className="inline-flex h-7 items-center rounded-full border border-[#ddd4ff] bg-lavender px-2.5 text-xs font-650 text-brand-dark">
                     Owner
                   </span>
                 ) : (
                   <select
-                    className="team-item__role"
+                    className="h-[34px] w-[120px] rounded-[9px] border border-line bg-white px-3 font-[inherit] text-[12.5px] font-semibold text-ink focus:border-[rgba(109,75,240,0.45)] focus:shadow-[0_0_0_3px_var(--lavender-glow)] focus:outline-none"
                     value={member.role}
                     onChange={(event) =>
                       updateMemberRole(member.id, event.target.value as TeamRole)
@@ -316,18 +366,18 @@ export function TeamPage() {
                   </select>
                 )}
 
-                <div className="team-item__actions">
+                <div className={teamActions}>
                   {!isOwner ? (
                     <button
                       type="button"
-                      className="is-danger"
+                      className={teamDangerBtn}
                       onClick={() => removeMember(member.id)}
                       aria-label={`Remove ${displayName}`}
                     >
                       <Trash2 size={14} />
                     </button>
                   ) : (
-                    <span className="team-item__spacer" />
+                    <span className="size-[34px]" />
                   )}
                 </div>
               </li>

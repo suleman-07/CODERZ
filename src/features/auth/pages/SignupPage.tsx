@@ -54,14 +54,14 @@ export function SignupPage() {
     >
       <AuthSocialButtons onContinue={onSocial} />
 
-      <div className="auth-divider">
-        <span />
-        <span>or</span>
-        <span />
+      <div className="my-6 flex items-center gap-[14px]">
+        <span className="h-px flex-1 bg-line" />
+        <span className="text-xs font-medium text-faint">or</span>
+        <span className="h-px flex-1 bg-line" />
       </div>
 
-      <form className="auth-form" onSubmit={submit}>
-        <div className="auth-name-grid">
+      <form className="flex flex-col gap-4" onSubmit={submit}>
+        <div className="grid grid-cols-2 gap-3 max-640:grid-cols-1">
           <AuthField
             label="First name"
             name="firstName"
@@ -104,9 +104,17 @@ export function SignupPage() {
           minLength={8}
         />
 
-        {error ? <p className="auth-alert">{error}</p> : null}
+        {error ? (
+          <p className="m-0 rounded-[10px] border border-[#fecdca] bg-[#fef3f2] px-3 py-2.5 text-[13px] leading-[1.4] text-[#b42318]">
+            {error}
+          </p>
+        ) : null}
 
-        <button type="submit" className="auth-submit" disabled={loading}>
+        <button
+          type="submit"
+          className="mt-1 w-full cursor-pointer rounded-full border-0 bg-brand-grad py-3 font-[inherit] text-sm font-semibold text-white transition duration-200 hover:enabled:brightness-95 disabled:cursor-not-allowed disabled:opacity-70"
+          disabled={loading}
+        >
           {loading ? 'Creating account…' : 'Create account'}
         </button>
       </form>

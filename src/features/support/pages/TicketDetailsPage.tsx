@@ -8,6 +8,24 @@ import { SupportState } from '@/features/support/components/SupportState'
 import { useSupport } from '@/features/support/hooks/useSupport'
 import { useSettings } from '@/features/settings/hooks/useSettings'
 import { formatTicketDateTime } from '@/features/support/lib/format'
+import {
+  pageEyebrow,
+  pageHeader,
+  pageLead,
+  pageTitle,
+  settingsBannerError,
+  settingsBtnGhost,
+  settingsCard,
+  settingsLayout,
+  settingsPanel,
+  settingsPanelDesc,
+  settingsPanelIntro,
+  settingsPanelTitle,
+  supportPage,
+} from '@/features/settings/lib/tw'
+
+const metaRow =
+  'flex items-center justify-between gap-3 [&_span]:inline-flex [&_span]:items-center [&_span]:gap-1.5 [&_span]:text-[12.5px] [&_span]:text-muted [&_strong]:text-right [&_strong]:text-[13px] [&_strong]:text-ink'
 
 export function TicketDetailsPage() {
   const { ticketId = '' } = useParams()
@@ -41,18 +59,18 @@ export function TicketDetailsPage() {
   }
 
   return (
-    <div className="support-page">
-      <header className="support-page__header">
+    <div className={supportPage}>
+      <header className={pageHeader}>
         <div>
-          <p className="support-page__eyebrow">Help</p>
-          <h1>{ticket?.subject ?? 'Ticket details'}</h1>
-          <p className="support-page__lead">
+          <p className={pageEyebrow}>Help</p>
+          <h1 className={pageTitle}>{ticket?.subject ?? 'Ticket details'}</h1>
+          <p className={pageLead}>
             {ticket
               ? `${ticket.id} · Conversation with Flokana Support`
               : 'Review ticket details and continue the conversation.'}
           </p>
         </div>
-        <Link to="/app/support" className="settings-btn settings-btn--ghost">
+        <Link to="/app/support" className={settingsBtnGhost}>
           <ArrowLeft size={15} aria-hidden="true" />
           Back to tickets
         </Link>
@@ -87,52 +105,59 @@ export function TicketDetailsPage() {
       ) : null}
 
       {status === 'ready' && ticket ? (
-        <div className="settings-layout">
-          <aside className="support-meta" aria-label="Ticket information">
-            <div className="settings-card">
-              <div className="support-meta__row">
+        <div className={settingsLayout}>
+          <aside
+            className="sticky top-5 grid gap-3 max-900:static"
+            aria-label="Ticket information"
+          >
+            <div className={`${settingsCard} gap-3`}>
+              <div className={metaRow}>
                 <span>
                   <Hash size={14} aria-hidden="true" />
                   Ticket ID
                 </span>
                 <TicketId id={ticket.id} />
               </div>
-              <div className="support-meta__row">
+              <div className={metaRow}>
                 <span>
                   <Tag size={14} aria-hidden="true" />
                   Status
                 </span>
                 <TicketBadge kind="status" value={ticket.status} />
               </div>
-              <div className="support-meta__row">
+              <div className={metaRow}>
                 <span>Category</span>
                 <TicketBadge kind="category" value={ticket.category} />
               </div>
-              <div className="support-meta__row">
+              <div className={metaRow}>
                 <span>Priority</span>
                 <TicketBadge kind="priority" value={ticket.priority} />
               </div>
-              <div className="support-meta__row">
+              <div className={metaRow}>
                 <span>
                   <Calendar size={14} aria-hidden="true" />
                   Created
                 </span>
                 <strong>{formatTicketDateTime(ticket.createdAt)}</strong>
               </div>
-              <div className="support-meta__row">
+              <div className={metaRow}>
                 <span>Last updated</span>
                 <strong>{formatTicketDateTime(ticket.updatedAt)}</strong>
               </div>
             </div>
           </aside>
 
-          <section className="settings-panel" aria-labelledby="support-thread-title">
-            <div className="settings-panel__intro">
-              <h2 id="support-thread-title">Conversation</h2>
-              <p>{ticket.messages.length} message{ticket.messages.length === 1 ? '' : 's'}</p>
+          <section className={settingsPanel} aria-labelledby="support-thread-title">
+            <div className={settingsPanelIntro}>
+              <h2 id="support-thread-title" className={settingsPanelTitle}>
+                Conversation
+              </h2>
+              <p className={settingsPanelDesc}>
+                {ticket.messages.length} message{ticket.messages.length === 1 ? '' : 's'}
+              </p>
             </div>
             {replyError ? (
-              <div className="settings-banner is-error" role="alert">
+              <div className={settingsBannerError} role="alert">
                 {replyError}
               </div>
             ) : null}

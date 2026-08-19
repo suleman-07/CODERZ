@@ -11,10 +11,10 @@ interface TextProps {
 }
 
 const variantClasses: Record<TextVariant, string> = {
-  body: 'text-base text-[var(--body)]',
-  muted: 'text-[13.5px] text-[var(--muted)]',
-  sub: 'mt-2.5 text-[13.5px] text-[var(--muted)]',
-  lead: 'mt-[18px] max-w-[720px] text-[13.5px] leading-[1.7] text-[var(--body)]',
+  body: 'text-[16px] text-body',
+  muted: 'text-[13.5px] text-muted',
+  sub: 'mt-2.5 text-[13.5px] text-muted',
+  lead: 'mt-[18px] max-w-[720px] text-[13.5px] leading-[1.7] text-body',
 }
 
 export function Text({

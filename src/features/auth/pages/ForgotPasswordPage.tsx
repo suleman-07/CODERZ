@@ -39,7 +39,7 @@ export function ForgotPasswordPage() {
         </p>
       }
     >
-      <form className="auth-form" onSubmit={submit}>
+      <form className="flex flex-col gap-4" onSubmit={submit}>
         <AuthField
           label="Work email"
           name="email"
@@ -51,16 +51,28 @@ export function ForgotPasswordPage() {
           required
         />
 
-        {error ? <p className="auth-alert">{error}</p> : null}
-        {message ? <p className="auth-success">{message}</p> : null}
+        {error ? (
+          <p className="m-0 rounded-[10px] border border-[#fecdca] bg-[#fef3f2] px-3 py-2.5 text-[13px] leading-[1.4] text-[#b42318]">
+            {error}
+          </p>
+        ) : null}
+        {message ? (
+          <p className="m-0 rounded-[10px] border border-[#abefc6] bg-[#ecfdf3] px-3 py-2.5 text-[13px] leading-[1.4] text-[#027a48]">
+            {message}
+          </p>
+        ) : null}
 
-        <button type="submit" className="auth-submit" disabled={loading}>
+        <button
+          type="submit"
+          className="mt-1 w-full cursor-pointer rounded-full border-0 bg-brand-grad py-3 font-[inherit] text-sm font-semibold text-white transition duration-200 hover:enabled:brightness-95 disabled:cursor-not-allowed disabled:opacity-70"
+          disabled={loading}
+        >
           {loading ? 'Sending…' : 'Send reset link'}
         </button>
       </form>
 
       {token ? (
-        <p className="auth-demo-note">
+        <p className="mt-4 rounded-[10px] border border-[rgba(109,75,240,0.14)] bg-lavender px-3 py-2.5 text-[13px] leading-[1.4] text-body [&_a]:font-semibold [&_a]:text-brand">
           Demo mode:{' '}
           <Link to={`/reset-password?token=${encodeURIComponent(token)}`}>
             Open reset password

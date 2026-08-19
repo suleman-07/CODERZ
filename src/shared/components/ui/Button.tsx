@@ -1,5 +1,6 @@
 import type { ButtonHTMLAttributes, MouseEventHandler, ReactNode } from 'react'
 import { cn } from '@/shared/lib/cn'
+import { btn, btnLight, btnPrimary } from '@/shared/lib/tw'
 
 type ButtonVariant = 'primary' | 'light' | 'default'
 
@@ -12,9 +13,9 @@ interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onC
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: 'btn btn-primary',
-  light: 'btn btn-light',
-  default: 'btn',
+  primary: btnPrimary,
+  light: btnLight,
+  default: '',
 }
 
 export function Button({
@@ -25,25 +26,18 @@ export function Button({
   onClick,
   ...props
 }: ButtonProps) {
+  const classes = cn(btn, variantClasses[variant], className)
+
   if (href) {
     return (
-      <a
-        href={href}
-        className={cn(variantClasses[variant], className)}
-        onClick={onClick}
-      >
+      <a href={href} className={classes} onClick={onClick}>
         {children}
       </a>
     )
   }
 
   return (
-    <button
-      type="button"
-      className={cn(variantClasses[variant], className)}
-      onClick={onClick}
-      {...props}
-    >
+    <button type="button" className={classes} onClick={onClick} {...props}>
       {children}
     </button>
   )

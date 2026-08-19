@@ -8,7 +8,7 @@ import {
   settingsBannerError,
   settingsCard,
   settingsField,
-  settingsSave,
+  settingsBtnPrimary,
   settingsStack,
   settingsTextarea,
 } from '@/features/settings/lib/tw'
@@ -95,6 +95,20 @@ export function TicketThread({
                 <p className="whitespace-pre-wrap text-[13.5px] leading-[1.55] text-body">
                   {message.body}
                 </p>
+                {message.imageDataUrl ? (
+                  <a
+                    href={message.imageDataUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2.5 block w-fit"
+                  >
+                    <img
+                      src={message.imageDataUrl}
+                      alt={message.imageName || 'Attached screenshot'}
+                      className="max-h-[220px] max-w-full rounded-[10px] border border-line object-cover"
+                    />
+                  </a>
+                ) : null}
               </div>
             </article>
           )
@@ -122,7 +136,11 @@ export function TicketThread({
             />
           </label>
           <div className="flex justify-end gap-2">
-            <button type="submit" className={settingsSave} disabled={sending}>
+            <button
+              type="submit"
+              className={`${settingsBtnPrimary} h-[38px] px-[14px]`}
+              disabled={sending}
+            >
               <Send size={14} aria-hidden="true" />
               {sending ? 'Sending…' : 'Send reply'}
             </button>

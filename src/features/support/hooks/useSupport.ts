@@ -102,7 +102,7 @@ export function useSupport() {
         id: nextTicketId(tickets),
         subject: draft.subject.trim(),
         category: draft.category,
-        priority: draft.priority,
+        priority: 'medium',
         status: 'open',
         createdAt: now,
         updatedAt: now,
@@ -113,6 +113,12 @@ export function useSupport() {
             authorName,
             body: draft.description.trim(),
             createdAt: now,
+            ...(draft.imageDataUrl
+              ? {
+                  imageName: draft.imageName,
+                  imageDataUrl: draft.imageDataUrl,
+                }
+              : {}),
           },
         ],
       }

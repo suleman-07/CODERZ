@@ -47,6 +47,13 @@ function normalizeMessage(raw: unknown, index: number): TicketMessage | null {
     body: raw.body.trim(),
     createdAt:
       typeof raw.createdAt === 'string' ? raw.createdAt : new Date().toISOString(),
+    ...(typeof raw.imageName === 'string' && raw.imageName.trim()
+      ? { imageName: raw.imageName.trim() }
+      : {}),
+    ...(typeof raw.imageDataUrl === 'string' &&
+    raw.imageDataUrl.startsWith('data:image/')
+      ? { imageDataUrl: raw.imageDataUrl }
+      : {}),
   }
 }
 

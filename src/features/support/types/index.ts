@@ -22,6 +22,8 @@ export interface TicketMessage {
   authorName: string
   body: string
   createdAt: string
+  imageName?: string
+  imageDataUrl?: string
 }
 
 export interface SupportTicket {
@@ -38,8 +40,9 @@ export interface SupportTicket {
 export interface CreateTicketDraft {
   subject: string
   category: TicketCategory
-  priority: TicketPriority
   description: string
+  imageName?: string
+  imageDataUrl?: string
 }
 
 export const SUPPORT_STORAGE_KEY = 'flokana.support'

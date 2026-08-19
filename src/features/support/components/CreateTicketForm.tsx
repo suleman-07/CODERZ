@@ -1,18 +1,19 @@
-import { type FormEvent, useState } from 'react'
+import { type ChangeEvent, type FormEvent, useRef, useState } from 'react'
+import { ImagePlus, X } from 'lucide-react'
 import {
   EMPTY_TICKET_DRAFT,
   TICKET_CATEGORIES,
-  TICKET_PRIORITIES,
 } from '@/features/support/constants/tickets'
-import type { CreateTicketDraft, TicketCategory, TicketPriority } from '@/features/support/types'
+import type { CreateTicketDraft, TicketCategory } from '@/features/support/types'
+import { ThemeSelect } from '@/features/support/components/ThemeSelect'
+import { readAvatarFile } from '@/features/settings/lib/storage'
 import {
   settingsBannerError,
   settingsBtnGhost,
+  settingsBtnPrimary,
   settingsCard,
   settingsField,
   settingsInput,
-  settingsSave,
-  settingsSelect,
   settingsStack,
   settingsTextarea,
 } from '@/features/settings/lib/tw'
@@ -30,6 +31,7 @@ export function CreateTicketForm({
 }: CreateTicketFormProps) {
   const [draft, setDraft] = useState<CreateTicketDraft>(EMPTY_TICKET_DRAFT)
   const [error, setError] = useState('')
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault()
@@ -47,6 +49,32 @@ export function CreateTicketForm({
 
     setError('')
     onSubmit({ ...draft, subject, description })
+  }
+
+  const handleImage = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+
+    try {
+      const imageDataUrl = await readAvatarFile(file)
+      setDraft((prev) => ({
+        ...prev,
+        imageName: file.name,
+        imageDataUrl,
+      }))
+      setError('')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not attach that image.')
+    }
+  }
+
+  const clearImage = () => {
+    setDraft((prev) => ({
+      ...prev,
+      imageName: undefined,
+      imageDataUrl: undefined,
+    }))
   }
 
   return (
@@ -70,46 +98,17 @@ export function CreateTicketForm({
           />
         </label>
 
-        <div className="grid grid-cols-2 gap-3 max-900:grid-cols-1">
-          <label className={settingsField}>
-            <span>Category</span>
-            <select
-              className={settingsSelect}
-              value={draft.category}
-              onChange={(event) =>
-                setDraft((prev) => ({
-                  ...prev,
-                  category: event.target.value as TicketCategory,
-                }))
-              }
-            >
-              {TICKET_CATEGORIES.map(([id, label]) => (
-                <option key={id} value={id}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className={settingsField}>
-            <span>Priority</span>
-            <select
-              className={settingsSelect}
-              value={draft.priority}
-              onChange={(event) =>
-                setDraft((prev) => ({
-                  ...prev,
-                  priority: event.target.value as TicketPriority,
-                }))
-              }
-            >
-              {TICKET_PRIORITIES.map(([id, label]) => (
-                <option key={id} value={id}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </label>
+        <div className={settingsField}>
+          <span>Category</span>
+          <ThemeSelect
+            aria-label="Category"
+            value={draft.category}
+            options={TICKET_CATEGORIES}
+            disabled={submitting}
+            onChange={(category: TicketCategory) =>
+              setDraft((prev) => ({ ...prev, category }))
+            }
+          />
         </div>
 
         <label className={settingsField}>
@@ -124,6 +123,54 @@ export function CreateTicketForm({
             }
           />
         </label>
+
+        <div className={settingsField}>
+          <span>Screenshot</span>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/png,image/jpeg,image/webp,image/gif"
+            className="sr-only"
+            onChange={handleImage}
+          />
+          {draft.imageDataUrl ? (
+            <div className="flex items-center gap-3 rounded-[11px] border border-line bg-soft p-2.5 dark:bg-[#121a2b]">
+              <img
+                src={draft.imageDataUrl}
+                alt=""
+                className="size-[56px] shrink-0 rounded-[8px] object-cover"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[13px] font-650 text-ink">
+                  {draft.imageName}
+                </p>
+                <p className="mt-0.5 text-[12px] text-muted">
+                  PNG or JPG, up to 2MB
+                </p>
+              </div>
+              <button
+                type="button"
+                className={settingsBtnGhost}
+                onClick={clearImage}
+                disabled={submitting}
+                aria-label="Remove image"
+              >
+                <X size={14} aria-hidden />
+                Remove
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className="flex h-[88px] w-full items-center justify-center gap-2 rounded-[11px] border border-dashed border-line bg-soft px-3 text-[13.5px] font-medium text-muted transition-[border-color,background,color] duration-150 hover:border-[rgba(109,75,240,0.35)] hover:bg-lavender hover:text-brand-dark dark:bg-[#121a2b]"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={submitting}
+            >
+              <ImagePlus size={18} aria-hidden />
+              Upload one image
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="flex justify-end gap-2">
@@ -135,7 +182,11 @@ export function CreateTicketForm({
         >
           Cancel
         </button>
-        <button type="submit" className={settingsSave} disabled={submitting}>
+        <button
+          type="submit"
+          className={`${settingsBtnPrimary} h-[38px] px-[14px]`}
+          disabled={submitting}
+        >
           {submitting ? 'Submitting…' : 'Submit ticket'}
         </button>
       </div>

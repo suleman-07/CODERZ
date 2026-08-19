@@ -21,7 +21,6 @@ export const DEFAULT_SETTINGS: AppSettings = {
     marketing: false,
   },
   appearance: {
-    theme: 'light',
     density: 'comfortable',
   },
   billing: {

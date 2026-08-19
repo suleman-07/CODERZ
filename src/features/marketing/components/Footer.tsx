@@ -10,6 +10,8 @@ import {
 import type { FooterSocialNetwork } from '@/features/marketing/types'
 import { Container } from '@/shared/components/ui/Container'
 import { Logo } from '@/shared/components/ui/Logo'
+import { cn } from '@/shared/lib/cn'
+import { btn, btnPrimary } from '@/shared/lib/tw'
 
 function SocialIcon({ network }: { network: FooterSocialNetwork }) {
   switch (network) {
@@ -73,21 +75,25 @@ export function Footer() {
   }
 
   return (
-    <footer className="site-footer">
+    <footer className="border-t border-line bg-[linear-gradient(180deg,#fafbfd_0%,#fff_42%),#fff]">
       <Container wide>
-        <div className="foot-newsletter">
-          <div className="foot-newsletter__copy">
-            <h3>{FOOTER_NEWSLETTER.title}</h3>
-            <p>{FOOTER_NEWSLETTER.description}</p>
+        <div className="flex items-center justify-between gap-7 border-b border-line pt-9 pb-2 max-960:flex-col max-960:items-start max-960:pt-8">
+          <div className="max-w-[420px]">
+            <h3 className="text-[18px] font-[650] tracking-[-0.02em] text-ink">
+              {FOOTER_NEWSLETTER.title}
+            </h3>
+            <p className="mt-2 text-[13.5px] leading-[1.55] text-body">
+              {FOOTER_NEWSLETTER.description}
+            </p>
           </div>
 
           {subscribed ? (
-            <p className="foot-newsletter__success" role="status">
+            <p className="text-[14px] font-medium text-brand" role="status">
               You&apos;re in — watch your inbox for the next drop.
             </p>
           ) : (
             <form
-              className="foot-newsletter__form"
+              className="flex w-[min(100%,420px)] items-center gap-2.5 rounded-full border border-line bg-white p-1.5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-[border-color_0.2s_ease,box-shadow_0.2s_ease] focus-within:border-[rgba(109,75,240,0.45)] focus-within:shadow-[0_0_0_4px_var(--lavender-glow)] max-960:w-full max-560:flex-col max-560:items-stretch max-560:rounded-[16px] max-560:p-2"
               onSubmit={handleSubscribe}
               noValidate
             >
@@ -103,24 +109,34 @@ export function Footer() {
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 required
+                className="min-w-0 flex-1 border-0 bg-transparent px-[14px] py-2.5 font-[inherit] text-[14px] text-ink outline-none placeholder:text-faint"
               />
-              <button type="submit" className="btn btn-primary">
+              <button
+                type="submit"
+                className={cn(
+                  btn,
+                  btnPrimary,
+                  'shrink-0 rounded-full px-[18px] py-2.5 text-[13px] max-560:w-full max-560:justify-center',
+                )}
+              >
                 {FOOTER_NEWSLETTER.cta}
               </button>
             </form>
           )}
         </div>
 
-        <div className="foot-main">
-          <div className="foot-brand">
+        <div className="grid grid-cols-[1.55fr_repeat(4,minmax(0,1fr))] gap-y-10 gap-x-7 pt-11 pb-9 max-1100:grid-cols-4 max-1100:gap-y-8 max-1100:gap-x-5 max-960:grid-cols-2 max-960:gap-y-8 max-960:gap-x-6 max-560:grid-cols-1 max-560:gap-7 max-560:pt-9 max-560:pb-7">
+          <div className="max-1100:col-span-full">
             <Logo href="#top" />
-            <p>{FOOTER_TAGLINE}</p>
-            <div className="socials">
+            <p className="mt-4 max-w-[280px] text-[13.5px] leading-[1.65] text-body max-1100:max-w-[460px] max-960:max-w-[420px]">
+              {FOOTER_TAGLINE}
+            </p>
+            <div className="mt-[22px] flex flex-wrap gap-2.5">
               {FOOTER_SOCIALS.map((social) => (
                 <a
                   key={social.network}
                   href={social.href}
-                  className="socials__link"
+                  className="inline-flex size-9 items-center justify-center rounded-[10px] border border-line bg-white text-muted transition-[color_0.2s_ease,border-color_0.2s_ease,background_0.2s_ease,transform_0.2s_ease] hover:-translate-y-px hover:border-[rgba(109,75,240,0.35)] hover:bg-lavender hover:text-brand [&>svg]:size-[15px]"
                   aria-label={social.label}
                   title={social.label}
                 >
@@ -131,26 +147,27 @@ export function Footer() {
           </div>
 
           {FOOTER_COLUMNS.map((column) => (
-            <nav
-              key={column.title}
-              className="foot-col"
-              aria-label={column.title}
-            >
-              <h4>{column.title}</h4>
+            <nav key={column.title} aria-label={column.title}>
+              <h4 className="mb-[18px] text-[12px] font-[650] tracking-[0.04em] text-ink uppercase">
+                {column.title}
+              </h4>
               {column.links.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
+                  className="mb-3 flex items-center gap-2 text-[13.5px] leading-[1.45] text-body transition-colors duration-150 hover:text-brand"
                   {...(link.external
                     ? { target: '_blank', rel: 'noopener noreferrer' }
                     : {})}
                 >
                   <span>{link.label}</span>
                   {link.badge ? (
-                    <span className="foot-col__badge">{link.badge}</span>
+                    <span className="inline-flex items-center rounded-full bg-lavender px-[7px] py-0.5 text-[10px] font-[650] tracking-[0.02em] text-brand uppercase">
+                      {link.badge}
+                    </span>
                   ) : null}
                   {link.external ? (
-                    <span className="foot-col__external" aria-hidden="true">
+                    <span className="text-[11px] text-faint" aria-hidden="true">
                       ↗
                     </span>
                   ) : null}
@@ -160,30 +177,50 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="foot-trust">
+        <div className="grid grid-cols-4 gap-4 border-y border-line py-[22px] max-1100:grid-cols-2 max-960:grid-cols-2 max-560:grid-cols-1 max-560:gap-2.5">
           {FOOTER_COMPLIANCE.map((badge) => (
-            <div key={badge.label} className="foot-trust__item">
-              <span className="foot-trust__mark" aria-hidden="true" />
+            <div
+              key={badge.label}
+              className="flex items-start gap-3 rounded-[12px] border border-transparent bg-white/70 px-[14px] py-3 transition-[border-color_0.2s_ease,background_0.2s_ease] hover:border-line hover:bg-white"
+            >
+              <span
+                className="mt-[5px] size-2 shrink-0 rounded-full bg-brand-grad shadow-[0_0_0_4px_var(--lavender-glow)]"
+                aria-hidden="true"
+              />
               <div>
-                <strong>{badge.label}</strong>
-                <span>{badge.description}</span>
+                <strong className="block text-[13px] font-[650] tracking-[-0.01em] text-ink">
+                  {badge.label}
+                </strong>
+                <span className="mt-[3px] block text-[12px] leading-[1.45] text-muted">
+                  {badge.description}
+                </span>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="foot-bottom">
+        <div className="flex items-center justify-between gap-x-6 gap-y-4 py-[22px] pb-7 text-[12.5px] text-muted max-560:flex-col max-560:gap-[14px] max-560:text-center">
           <span>© {new Date().getFullYear()} Flokana Ltd. All rights reserved.</span>
 
-          <nav className="foot-bottom__legal" aria-label="Legal">
+          <nav
+            className="flex flex-wrap items-center justify-center gap-y-2 gap-x-[18px] max-560:justify-center"
+            aria-label="Legal"
+          >
             {FOOTER_LEGAL_LINKS.map((link) => (
-              <a key={link.label} href={link.href}>
+              <a
+                key={link.label}
+                href={link.href}
+                className="font-medium text-ink transition-colors duration-150 hover:text-brand"
+              >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          <a className="foot-bottom__top" href="#top">
+          <a
+            className="font-medium text-ink transition-colors duration-150 hover:text-brand"
+            href="#top"
+          >
             Back to top ↑
           </a>
         </div>

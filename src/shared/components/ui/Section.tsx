@@ -12,7 +12,11 @@ export function Section({ children, id, className, gridBg = false }: SectionProp
   return (
     <section
       id={id}
-      className={cn('py-[88px]', gridBg && 'grid-bg relative overflow-hidden', className)}
+      className={cn(
+        'py-section-y',
+        gridBg && 'relative bg-[#fafbfd] bg-page-grid bg-size-page-grid',
+        className,
+      )}
     >
       {children}
     </section>

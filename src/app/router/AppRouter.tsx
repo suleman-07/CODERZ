@@ -16,6 +16,11 @@ import {
   ProjectWorkspacePage,
 } from '@/features/projects'
 import { SettingsPage } from '@/features/settings'
+import {
+  CreateTicketPage,
+  SupportPage,
+  TicketDetailsPage,
+} from '@/features/support'
 import { TeamPage } from '@/features/team'
 import { TemplatesPage } from '@/features/templates'
 import { ConnectorsPage } from '@/features/connectors'
@@ -88,6 +93,18 @@ const router = createBrowserRouter([
           {
             path: 'team',
             element: <TeamPage />,
+          },
+          {
+            path: 'support',
+            element: <SupportPage />,
+          },
+          {
+            path: 'support/new',
+            element: <CreateTicketPage />,
+          },
+          {
+            path: 'support/:ticketId',
+            element: <TicketDetailsPage />,
           },
         ],
       },

@@ -48,7 +48,7 @@ export function ResetPasswordPage() {
         </p>
       }
     >
-      <form className="auth-form" onSubmit={submit}>
+      <form className="flex flex-col gap-4" onSubmit={submit}>
         <AuthField
           label="New password"
           name="password"
@@ -73,9 +73,17 @@ export function ResetPasswordPage() {
           minLength={8}
         />
 
-        {error ? <p className="auth-alert">{error}</p> : null}
+        {error ? (
+          <p className="m-0 rounded-[10px] border border-[#fecdca] bg-[#fef3f2] px-3 py-2.5 text-[13px] leading-[1.4] text-[#b42318]">
+            {error}
+          </p>
+        ) : null}
 
-        <button type="submit" className="auth-submit" disabled={loading || !token}>
+        <button
+          type="submit"
+          className="mt-1 w-full cursor-pointer rounded-full border-0 bg-brand-grad py-3 font-[inherit] text-sm font-semibold text-white transition duration-200 hover:enabled:brightness-95 disabled:cursor-not-allowed disabled:opacity-70"
+          disabled={loading || !token}
+        >
           {loading ? 'Saving…' : 'Update password'}
         </button>
       </form>

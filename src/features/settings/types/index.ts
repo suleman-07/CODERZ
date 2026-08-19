@@ -21,7 +21,6 @@ export interface NotificationSettings {
 }
 
 export interface AppearanceSettings {
-  theme: 'light' | 'system' | 'dark'
   density: 'comfortable' | 'compact'
 }
 

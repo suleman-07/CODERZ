@@ -1,11 +1,19 @@
 export function AuthSocialButtons({ onContinue }: { onContinue: () => void }) {
   return (
-    <div className="auth-social">
-      <button type="button" className="auth-social-btn" onClick={onContinue}>
+    <div className="mt-7 flex flex-col gap-2.5">
+      <button
+        type="button"
+        className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border border-line bg-white py-[11px] font-[inherit] text-[13.5px] font-semibold text-ink transition-[border-color] duration-200 hover:border-[#cbd5e1]"
+        onClick={onContinue}
+      >
         <GoogleIcon />
         Google
       </button>
-      <button type="button" className="auth-social-btn" onClick={onContinue}>
+      <button
+        type="button"
+        className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border border-line bg-white py-[11px] font-[inherit] text-[13.5px] font-semibold text-ink transition-[border-color] duration-200 hover:border-[#cbd5e1]"
+        onClick={onContinue}
+      >
         <MicrosoftIcon />
         SSO
       </button>
@@ -15,7 +23,13 @@ export function AuthSocialButtons({ onContinue }: { onContinue: () => void }) {
 
 function GoogleIcon() {
   return (
-    <svg className="auth-social-btn__icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden>
+    <svg
+      className="block size-[18px] min-h-[18px] min-w-[18px] max-h-[18px] max-w-[18px] shrink-0"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      aria-hidden
+    >
       <path
         fill="#4285F4"
         d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -38,7 +52,13 @@ function GoogleIcon() {
 
 function MicrosoftIcon() {
   return (
-    <svg className="auth-social-btn__icon" width="18" height="18" viewBox="0 0 23 23" aria-hidden>
+    <svg
+      className="block size-[18px] min-h-[18px] min-w-[18px] max-h-[18px] max-w-[18px] shrink-0"
+      width="18"
+      height="18"
+      viewBox="0 0 23 23"
+      aria-hidden
+    >
       <path fill="#F25022" d="M1 1h10v10H1z" />
       <path fill="#00A4EF" d="M12 1h10v10H12z" />
       <path fill="#7FBA00" d="M1 12h10v10H1z" />

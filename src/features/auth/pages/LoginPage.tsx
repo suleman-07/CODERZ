@@ -55,13 +55,13 @@ export function LoginPage() {
     >
       <AuthSocialButtons onContinue={onSocial} />
 
-      <div className="auth-divider">
-        <span />
-        <span>or</span>
-        <span />
+      <div className="my-6 flex items-center gap-[14px]">
+        <span className="h-px flex-1 bg-line" />
+        <span className="text-xs font-medium text-faint">or</span>
+        <span className="h-px flex-1 bg-line" />
       </div>
 
-      <form className="auth-form" onSubmit={submit}>
+      <form className="flex flex-col gap-4" onSubmit={submit}>
         <AuthField
           label="Work email"
           name="email"
@@ -82,15 +82,23 @@ export function LoginPage() {
           onChange={(e) => setPassword(e.target.value)}
           required
           trailing={
-            <Link to="/forgot-password" className="auth-inline-link">
+            <Link to="/forgot-password" className="text-[12.5px] font-semibold text-brand hover:text-brand-dark">
               Forgot password?
             </Link>
           }
         />
 
-        {error ? <p className="auth-alert">{error}</p> : null}
+        {error ? (
+          <p className="m-0 rounded-[10px] border border-[#fecdca] bg-[#fef3f2] px-3 py-2.5 text-[13px] leading-[1.4] text-[#b42318]">
+            {error}
+          </p>
+        ) : null}
 
-        <button type="submit" className="auth-submit" disabled={loading}>
+        <button
+          type="submit"
+          className="mt-1 w-full cursor-pointer rounded-full border-0 bg-brand-grad py-3 font-[inherit] text-sm font-semibold text-white transition duration-200 hover:enabled:brightness-95 disabled:cursor-not-allowed disabled:opacity-70"
+          disabled={loading}
+        >
           {loading ? 'Signing in…' : 'Sign in'}
         </button>
       </form>

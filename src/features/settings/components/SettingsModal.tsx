@@ -39,7 +39,7 @@ export function SettingsModal({
           </div>
           <button
             type="button"
-            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-[9px] border border-line bg-white text-muted hover:bg-lavender hover:text-brand-dark dark:border-line dark:bg-[#121a2b] dark:text-ink"
+            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-line bg-white p-0 text-muted hover:bg-lavender hover:text-brand-dark dark:border-line dark:bg-[#121a2b] dark:text-ink"
             onClick={onClose}
             aria-label="Close"
           >

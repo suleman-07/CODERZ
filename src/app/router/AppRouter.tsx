@@ -15,6 +15,7 @@ import {
   ProjectsPage,
   ProjectWorkspacePage,
 } from '@/features/projects'
+import { CreditsPage, PlansPage } from '@/features/billing'
 import { SettingsPage } from '@/features/settings'
 import {
   CreateTicketPage,
@@ -89,6 +90,14 @@ const router = createBrowserRouter([
           {
             path: 'settings',
             element: <SettingsPage />,
+          },
+          {
+            path: 'plans',
+            element: <PlansPage />,
+          },
+          {
+            path: 'credits',
+            element: <CreditsPage />,
           },
           {
             path: 'team',

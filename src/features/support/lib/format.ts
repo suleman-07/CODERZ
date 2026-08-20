@@ -1,4 +1,35 @@
-import type { SupportTicket } from '@/features/support/types'
+import type { SupportTicket, TicketStatus } from '@/features/support/types'
+
+export function displayTicketStatus(status: TicketStatus): 'open' | 'closed' {
+  return status === 'closed' || status === 'resolved' ? 'closed' : 'open'
+}
+
+export function isTicketClosed(status: TicketStatus) {
+  return status === 'closed' || status === 'resolved'
+}
+
+export function hasSupportReply(ticket: SupportTicket) {
+  return ticket.messages.some((message) => message.author === 'support')
+}
+
+export function canResolveTicket(ticket: SupportTicket) {
+  return !isTicketClosed(ticket.status) && hasSupportReply(ticket)
+}
+
+export function getLatestSupportMessage(ticket: SupportTicket) {
+  for (let index = ticket.messages.length - 1; index >= 0; index -= 1) {
+    const message = ticket.messages[index]
+    if (message.author === 'support') return message
+  }
+  return null
+}
+
+export function hasNewMessage(ticket: SupportTicket) {
+  const last = ticket.messages[ticket.messages.length - 1]
+  if (!last || last.author !== 'support') return false
+  if (!ticket.lastViewedAt) return true
+  return last.createdAt > ticket.lastViewedAt
+}
 
 const dateFormatter = new Intl.DateTimeFormat('en', {
   month: 'short',

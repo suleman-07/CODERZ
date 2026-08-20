@@ -41,7 +41,7 @@ export const TICKET_PRIORITIES = Object.entries(PRIORITY_LABELS) as [
 
 export const EMPTY_TICKET_DRAFT: CreateTicketDraft = {
   subject: '',
-  category: 'technical',
+  category: '',
   description: '',
 }
 

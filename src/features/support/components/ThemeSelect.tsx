@@ -4,10 +4,11 @@ import { cn } from '@/shared/lib/cn'
 import { settingsInput } from '@/features/settings/lib/tw'
 
 interface ThemeSelectProps<T extends string> {
-  value: T
+  value: T | ''
   options: readonly (readonly [T, string])[]
   onChange: (value: T) => void
   disabled?: boolean
+  placeholder?: string
   'aria-label'?: string
 }
 
@@ -16,13 +17,14 @@ export function ThemeSelect<T extends string>({
   options,
   onChange,
   disabled = false,
+  placeholder = 'Select an option',
   'aria-label': ariaLabel,
 }: ThemeSelectProps<T>) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const listId = useId()
   const selected = options.find(([id]) => id === value)
-  const label = selected?.[1] ?? value
+  const label = selected?.[1]
 
   useEffect(() => {
     if (!open) return
@@ -57,7 +59,9 @@ export function ThemeSelect<T extends string>({
         disabled={disabled}
         onClick={() => setOpen((prev) => !prev)}
       >
-        <span className="min-w-0 truncate">{label}</span>
+        <span className={cn('min-w-0 truncate', !label && 'text-faint')}>
+          {label ?? placeholder}
+        </span>
         <ChevronDown
           size={16}
           className={cn(

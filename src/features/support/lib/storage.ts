@@ -84,6 +84,7 @@ function normalizeTicket(raw: unknown): SupportTicket | null {
       typeof raw.updatedAt === 'string'
         ? raw.updatedAt
         : messages[messages.length - 1].createdAt,
+    ...(typeof raw.lastViewedAt === 'string' ? { lastViewedAt: raw.lastViewedAt } : {}),
     messages,
   }
 }

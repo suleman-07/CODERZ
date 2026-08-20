@@ -34,12 +34,13 @@ export interface SupportTicket {
   status: TicketStatus
   createdAt: string
   updatedAt: string
+  lastViewedAt?: string
   messages: TicketMessage[]
 }
 
 export interface CreateTicketDraft {
   subject: string
-  category: TicketCategory
+  category: TicketCategory | ''
   description: string
   imageName?: string
   imageDataUrl?: string

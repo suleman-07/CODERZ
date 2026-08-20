@@ -1,4 +1,5 @@
 import { Link, NavLink, useSearchParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 import {
   ChevronsLeft,
   ChevronsRight,
@@ -9,12 +10,19 @@ import {
   LayoutTemplate,
   LifeBuoy,
   Plug,
+  CreditCard,
+  Coins,
   Settings,
   Sparkles,
   Users,
 } from 'lucide-react'
 import { UserAccountMenu } from '@/features/projects/components/UserAccountMenu'
 import { useSettings } from '@/features/settings/hooks/useSettings'
+import { loadTickets } from '@/features/support/lib/storage'
+import {
+  SUPPORT_CHANGED_EVENT,
+  SUPPORT_STORAGE_KEY,
+} from '@/features/support/types'
 import { cn } from '@/shared/lib/cn'
 
 interface AppSidebarProps {
@@ -41,6 +49,34 @@ export function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
   const tab = params.get('tab')
   const { settings } = useSettings()
   const isPro = settings.billing.plan === 'pro'
+  const [ticketCount, setTicketCount] = useState(() => {
+    try {
+      return loadTickets().length
+    } catch {
+      return 0
+    }
+  })
+
+  useEffect(() => {
+    const refresh = () => {
+      try {
+        setTicketCount(loadTickets().length)
+      } catch {
+        setTicketCount(0)
+      }
+    }
+
+    window.addEventListener(SUPPORT_CHANGED_EVENT, refresh)
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === SUPPORT_STORAGE_KEY) refresh()
+    }
+    window.addEventListener('storage', onStorage)
+
+    return () => {
+      window.removeEventListener(SUPPORT_CHANGED_EVENT, refresh)
+      window.removeEventListener('storage', onStorage)
+    }
+  }, [])
 
   return (
     <aside
@@ -174,13 +210,52 @@ export function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
         </NavLink>
 
         <NavLink
+          to="/app/plans"
+          className={({ isActive }) => navItemClass(collapsed, isActive)}
+          title="Plans"
+        >
+          <CreditCard size={17} aria-hidden="true" />
+          <span className={cn('whitespace-nowrap leading-[1.2]', collapsed && 'hidden')}>
+            Plans
+          </span>
+        </NavLink>
+
+        <NavLink
+          to="/app/credits"
+          className={({ isActive }) => navItemClass(collapsed, isActive)}
+          title="Credit usage"
+        >
+          <Coins size={17} aria-hidden="true" />
+          <span className={cn('whitespace-nowrap leading-[1.2]', collapsed && 'hidden')}>
+            Credit usage
+          </span>
+        </NavLink>
+
+        <NavLink
           to="/app/support"
           className={({ isActive }) => navItemClass(collapsed, isActive)}
           title="Help & Support"
         >
-          <LifeBuoy size={17} aria-hidden="true" />
-          <span className={cn('whitespace-nowrap leading-[1.2]', collapsed && 'hidden')}>
+          <span className="relative inline-flex shrink-0">
+            <LifeBuoy size={17} aria-hidden="true" />
+            {collapsed && ticketCount > 0 ? (
+              <span className="absolute -top-1.5 -right-1.5 grid min-w-[14px] place-items-center rounded-full bg-brand-grad px-[3px] text-[9px] font-bold leading-none text-white">
+                {ticketCount > 99 ? '99+' : ticketCount}
+              </span>
+            ) : null}
+          </span>
+          <span
+            className={cn(
+              'flex min-w-0 flex-1 items-center justify-between gap-2 whitespace-nowrap leading-[1.2]',
+              collapsed && 'hidden',
+            )}
+          >
             Help & Support
+            {ticketCount > 0 ? (
+              <span className="inline-flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-full bg-[rgba(109,75,240,0.1)] px-1.5 text-[10.5px] font-bold tabular-nums text-brand-dark">
+                {ticketCount > 99 ? '99+' : ticketCount}
+              </span>
+            ) : null}
           </span>
         </NavLink>
       </nav>
@@ -188,9 +263,9 @@ export function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
       <div className="relative z-30 mt-auto grid gap-2 overflow-visible border-t border-line pt-3">
         {collapsed ? (
           <Link
-            to="/app/settings?section=billing"
+            to="/app/plans"
             className="mx-auto inline-flex h-10 w-12 cursor-pointer items-center justify-center rounded-[11px] border border-[#e7e0ff] bg-[radial-gradient(40px_24px_at_80%_0%,rgba(230,75,180,0.16),transparent_70%),linear-gradient(160deg,#f7f4ff,#fff)] text-brand transition-[border-color,color] duration-150 ease-[ease] hover:border-[#d2c6ff] hover:text-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgba(109,75,240,0.35)]"
-            title={isPro ? 'Billing' : 'Upgrade to Pro'}
+            title={isPro ? 'Plans' : 'Upgrade to Builder'}
           >
             <Sparkles size={15} aria-hidden="true" />
           </Link>
@@ -204,7 +279,7 @@ export function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
             </div>
             <div>
               <strong className="block text-12.5 text-ink">
-                {isPro ? 'Pro plan' : 'Upgrade to Pro'}
+                {isPro ? 'Builder plan' : 'Upgrade to Builder'}
               </strong>
               <p className="mt-0.5 text-11 text-muted">
                 {isPro
@@ -213,7 +288,7 @@ export function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
               </p>
             </div>
             <Link
-              to="/app/settings?section=billing"
+              to="/app/plans"
               className="col-span-full inline-flex cursor-pointer items-center justify-center rounded-[9px] border-0 bg-brand-grad px-2.5 py-2 text-[12px] font-650 text-white no-underline transition-[filter] duration-150 ease-[ease] hover:brightness-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgba(109,75,240,0.35)]"
             >
               {isPro ? 'Manage' : 'Upgrade'}

@@ -81,6 +81,12 @@ html[data-theme='dark'] {
   }
 }
 
+@layer utilities {
+  :where(.bg-brand-grad, .bg-cta-grad):not(.bg-clip-text) {
+    background-origin: border-box;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

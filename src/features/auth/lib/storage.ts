@@ -6,8 +6,8 @@ import {
   type AuthUser,
 } from '@/features/auth/types'
 
-const ACCOUNTS_KEY = 'flokana.auth.accounts'
-const RESET_KEY = 'flokana.auth.reset'
+const ACCOUNTS_KEY = 'Coderz.auth.accounts'
+const RESET_KEY = 'Coderz.auth.reset'
 
 function readJson<T>(key: string): T | null {
   try {
@@ -149,14 +149,14 @@ export function signOut() {
 
 export async function continueWithDemo(): Promise<AuthSession> {
   await mockDelay(250)
-  const existing = findAccount('demo@flokana.com')
+  const existing = findAccount('demo@Coderz.com')
   if (!existing) {
     return signUp({
-      email: 'demo@flokana.com',
+      email: 'demo@Coderz.com',
       password: 'password123',
       firstName: 'Demo',
       lastName: 'User',
     })
   }
-  return signIn('demo@flokana.com', 'password123')
+  return signIn('demo@Coderz.com', 'password123')
 }

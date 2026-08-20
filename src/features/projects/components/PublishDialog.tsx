@@ -60,8 +60,8 @@ export function PublishDialog({
       title={isLive ? 'Project is live' : 'Publish project'}
       description={
         isLive
-          ? `${projectName} is available at your Flokana subdomain.`
-          : `Push ${projectName} to a public Flokana URL.`
+          ? `${projectName} is available at your Coderz subdomain.`
+          : `Push ${projectName} to a public Coderz URL.`
       }
       onClose={onClose}
       footer={
@@ -112,7 +112,7 @@ export function PublishDialog({
         </div>
         <div>
           <strong className="block text-13.5 font-bold tracking-[-0.01em]">
-            {isLive ? 'Live on Flokana' : 'Ready to publish'}
+            {isLive ? 'Live on Coderz' : 'Ready to publish'}
           </strong>
           <p className="mt-[3px] mb-0 text-12.5 leading-[1.45] text-muted">
             {isLive

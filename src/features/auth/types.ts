@@ -1,5 +1,5 @@
-export const AUTH_STORAGE_KEY = 'flokana.auth'
-export const AUTH_CHANGED_EVENT = 'flokana:auth-changed'
+export const AUTH_STORAGE_KEY = 'Coderz.auth'
+export const AUTH_CHANGED_EVENT = 'Coderz:auth-changed'
 
 export interface AuthUser {
   id: string

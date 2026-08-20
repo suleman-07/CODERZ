@@ -175,7 +175,7 @@ export function TeamPage() {
           </p>
           <h1 className="text-[clamp(28px,3.5vw,36px)] tracking-[-0.03em] text-ink">Team</h1>
           <p className="mt-2 max-w-[46ch] text-[15px] leading-[1.5] text-body">
-            Invite teammates to build, review, and ship Flokana projects together.
+            Invite teammates to build, review, and ship Coderz projects together.
           </p>
         </div>
         <div className="flex shrink-0 gap-[14px] text-[13px] text-muted [&_strong]:font-bold [&_strong]:text-ink">

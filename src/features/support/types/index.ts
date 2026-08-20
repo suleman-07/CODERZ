@@ -45,5 +45,5 @@ export interface CreateTicketDraft {
   imageDataUrl?: string
 }
 
-export const SUPPORT_STORAGE_KEY = 'flokana.support'
-export const SUPPORT_CHANGED_EVENT = 'flokana:support-changed'
+export const SUPPORT_STORAGE_KEY = 'Coderz.support'
+export const SUPPORT_CHANGED_EVENT = 'Coderz:support-changed'

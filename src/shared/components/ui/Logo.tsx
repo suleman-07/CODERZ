@@ -10,7 +10,7 @@ export function Logo({ className, href = '#' }: LogoProps) {
   return (
     <a className={cn(logo, className)} href={href}>
       <span className={logoMark}>⁂</span>
-      FLOKANA
+      Coderz
     </a>
   )
 }

@@ -78,7 +78,7 @@ export function SupportPage() {
           <p className={pageEyebrow}>Help</p>
           <h1 className={pageTitle}>Help & Support</h1>
           <p className={pageLead}>
-            Manage your support tickets and get help from the Flokana team.
+            Manage your support tickets and get help from the Coderz team.
           </p>
         </div>
         <Link

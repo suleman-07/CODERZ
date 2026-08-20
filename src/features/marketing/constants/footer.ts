@@ -43,7 +43,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: 'Company',
     links: [
-      { label: 'About Flokana', href: '#' },
+      { label: 'About Coderz', href: '#' },
       { label: 'Careers', href: '#', badge: 'Hiring' },
       { label: 'Press', href: '#' },
       { label: 'Partners', href: '#' },
@@ -88,7 +88,7 @@ export const FOOTER_COMPLIANCE: FooterComplianceBadge[] = [
 ]
 
 export const FOOTER_NEWSLETTER = {
-  title: 'Ship faster with Flokana',
+  title: 'Ship faster with Coderz',
   description:
     'Product updates, launch templates, and AI builder tips — once a month, no spam.',
   placeholder: 'Work email',

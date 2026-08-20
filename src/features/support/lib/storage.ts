@@ -42,7 +42,7 @@ function normalizeMessage(raw: unknown, index: number): TicketMessage | null {
       typeof raw.authorName === 'string' && raw.authorName.trim()
         ? raw.authorName
         : raw.author === 'support'
-          ? 'Flokana Support'
+          ? 'Coderz Support'
           : 'You',
     body: raw.body.trim(),
     createdAt:

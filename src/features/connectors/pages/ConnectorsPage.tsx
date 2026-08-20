@@ -81,7 +81,7 @@ export function ConnectorsPage() {
             Connectors
           </h1>
           <p className="mt-2 max-w-[42ch] text-[14.5px] leading-[1.5] text-body">
-            Link third-party tools to Flokana. Connected services are available
+            Link third-party tools to Coderz. Connected services are available
             across your projects.
           </p>
         </div>

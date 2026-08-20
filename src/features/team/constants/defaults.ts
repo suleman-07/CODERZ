@@ -14,19 +14,19 @@ export const ROLE_OPTIONS: Exclude<TeamRole, 'owner'>[] = [
 ]
 
 export const DEFAULT_TEAM: TeamState = {
-  name: 'Flokana Team',
+  name: 'Coderz Team',
   members: [
     {
       id: 'mem-owner',
       name: 'Imran Ashiq',
-      email: 'you@flokana.dev',
+      email: 'you@coderz.dev',
       role: 'owner',
       joinedAt: '2026-01-12T10:00:00.000Z',
     },
     {
       id: 'mem-maya',
       name: 'Maya Chen',
-      email: 'maya@flokana.dev',
+      email: 'maya@coderz.dev',
       role: 'editor',
       joinedAt: '2026-03-02T10:00:00.000Z',
     },

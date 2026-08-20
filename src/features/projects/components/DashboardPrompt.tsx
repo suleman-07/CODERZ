@@ -37,7 +37,7 @@ export function DashboardPrompt() {
           What do you want to build?
         </h1>
         <p className="mt-2.5 text-[15px] text-body">
-          Describe an app in plain English — Flokana generates the UI, backend, and live preview.
+          Describe an app in plain English — Coderz generates the UI, backend, and live preview.
         </p>
       </div>
 

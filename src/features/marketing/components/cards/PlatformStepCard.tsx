@@ -4,7 +4,7 @@ function PromptVisual() {
   return (
     <div className="w-[88%] max-w-[280px] rounded-2xl border border-line bg-white px-4 pt-[18px] pb-3 shadow-[0_20px_48px_rgba(16,24,40,0.08)]">
       <p className="m-0 text-[12px] leading-[1.55] text-body">
-        Build a customer testimonial wall of love for Flokana. Find all the amazing
+        Build a customer testimonial wall of love for Coderz. Find all the amazing
         feedback on X, LinkedIn, YouTube and more.
       </p>
       <div className="mt-[14px] flex items-center justify-between border-t border-line pt-3">
@@ -28,7 +28,7 @@ function BuildVisual() {
     <div className="w-[94%] max-w-[300px] overflow-hidden rounded-2xl border border-line bg-white p-2.5 shadow-[0_20px_48px_rgba(16,24,40,0.08)] max-560:max-w-none">
       <img
         src="/images/wall-of-love.png"
-        alt="Wall of Love — customer testimonials for Flokana"
+        alt="Wall of Love — customer testimonials for Coderz"
         className="block h-[230px] w-full rounded-[10px] object-cover object-top max-560:h-[200px]"
         loading="lazy"
       />

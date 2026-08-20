@@ -25,5 +25,5 @@ export interface TeamState {
   invites: TeamInvite[]
 }
 
-export const TEAM_STORAGE_KEY = 'flokana.team'
-export const TEAM_CHANGED_EVENT = 'flokana:team-changed'
+export const TEAM_STORAGE_KEY = 'Coderz.team'
+export const TEAM_CHANGED_EVENT = 'Coderz:team-changed'

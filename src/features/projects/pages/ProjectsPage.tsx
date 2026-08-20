@@ -18,7 +18,7 @@ export function ProjectsPage() {
             Projects
           </h1>
           <p className="mt-2 max-w-[46ch] text-[15px] leading-[1.5] text-body">
-            Browse, filter, and open every app you&apos;ve built with Flokana.
+            Browse, filter, and open every app you&apos;ve built with Coderz.
           </p>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-[14px] max-960:w-full max-960:items-start">

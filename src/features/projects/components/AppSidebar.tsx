@@ -62,7 +62,7 @@ export function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
         <Link
           to="/app"
           className="inline-flex min-w-0 items-center gap-2.5 rounded-[10px] p-0.5"
-          title="Flokana Home"
+          title="Coderz Home"
         >
           <span
             className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-brand-grad text-sm text-white shadow-brand"
@@ -76,7 +76,7 @@ export function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
               collapsed && 'hidden',
             )}
           >
-            Flokana
+            Coderz
           </span>
         </Link>
         <button

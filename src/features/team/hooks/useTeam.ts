@@ -13,7 +13,7 @@ export function useTeam() {
     }
 
     const onStorage = (event: StorageEvent) => {
-      if (event.key === 'flokana.team') setTeam(loadTeam())
+      if (event.key === 'Coderz.team') setTeam(loadTeam())
     }
 
     window.addEventListener(TEAM_CHANGED_EVENT, onChange)

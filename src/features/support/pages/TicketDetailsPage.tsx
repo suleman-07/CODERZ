@@ -146,7 +146,7 @@ export function TicketDetailsPage() {
           <h1 className={pageTitle}>{ticket?.subject ?? 'Ticket details'}</h1>
           <p className={pageLead}>
             {ticket
-              ? `${ticket.id} · Conversation with Flokana Support`
+              ? `${ticket.id} · Conversation with Coderz Support`
               : 'Review ticket details and continue the conversation.'}
           </p>
         </div>

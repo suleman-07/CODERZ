@@ -16,6 +16,7 @@ import {
   settingsBtnGhost,
   settingsBtnPrimary,
   settingsField,
+  settingsSave,
   settingsStack,
   settingsTextarea,
 } from '@/features/settings/lib/tw'
@@ -199,7 +200,7 @@ export function TicketThread({
             ) : null}
             <button
               type="submit"
-              className={`${settingsBtnPrimary} h-[38px] px-[14px]`}
+              className={settingsSave}
               disabled={sending}
             >
               <Send size={14} aria-hidden="true" />

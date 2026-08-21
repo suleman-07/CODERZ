@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 import { loadTeam, saveTeam } from '@/features/team/lib/storage'
-import { TEAM_CHANGED_EVENT, type TeamState } from '@/features/team/types'
+import {
+  TEAM_CHANGED_EVENT,
+  TEAM_STORAGE_KEY,
+  type TeamState,
+} from '@/features/team/types'
 
 export function useTeam() {
   const [team, setTeam] = useState<TeamState>(() => loadTeam())
@@ -13,7 +17,7 @@ export function useTeam() {
     }
 
     const onStorage = (event: StorageEvent) => {
-      if (event.key === 'Coderz.team') setTeam(loadTeam())
+      if (event.key === TEAM_STORAGE_KEY) setTeam(loadTeam())
     }
 
     window.addEventListener(TEAM_CHANGED_EVENT, onChange)

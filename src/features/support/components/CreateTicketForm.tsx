@@ -10,10 +10,10 @@ import { readAvatarFile } from '@/features/settings/lib/storage'
 import {
   settingsBannerError,
   settingsBtnGhost,
-  settingsBtnPrimary,
   settingsCard,
   settingsField,
   settingsInput,
+  settingsSave,
   settingsStack,
   settingsTextarea,
 } from '@/features/settings/lib/tw'
@@ -207,7 +207,7 @@ export function CreateTicketForm({
         </button>
         <button
           type="submit"
-          className={`${settingsBtnPrimary} h-[38px] px-[14px]`}
+          className={settingsSave}
           disabled={submitting}
         >
           {submitting ? 'Submitting…' : 'Submit ticket'}

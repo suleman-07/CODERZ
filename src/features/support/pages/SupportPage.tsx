@@ -12,7 +12,7 @@ import {
   pageHeader,
   pageLead,
   pageTitle,
-  settingsBtnPrimary,
+  settingsSave,
   supportPage,
 } from '@/features/settings/lib/tw'
 
@@ -78,7 +78,7 @@ export function SupportPage() {
         </div>
         <Link
           to="/app/support/new"
-          className={`${settingsBtnPrimary} h-[38px] px-[14px] no-underline`}
+          className={`${settingsSave} no-underline`}
         >
           <Plus size={16} aria-hidden="true" />
           Create Support Ticket
@@ -203,7 +203,7 @@ export function SupportPage() {
                         className={cn(
                           'grid size-8 place-items-center rounded-[10px] border text-[13px] font-650 transition-[background,border-color,color] duration-150',
                           page === pageNumber
-                            ? 'border-transparent bg-brand-grad bg-origin-border text-white'
+                            ? 'border-transparent bg-ink text-white'
                             : 'border-line bg-white text-muted hover:border-[rgba(109,75,240,0.28)] hover:bg-lavender hover:text-brand-dark dark:bg-[#121a2b]',
                         )}
                         onClick={() => setPage(pageNumber)}

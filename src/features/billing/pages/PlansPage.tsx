@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check } from 'lucide-react'
+import { Check, Minus, Sparkles } from 'lucide-react'
 import { useSettings } from '@/features/settings/hooks/useSettings'
 import { SettingsModal } from '@/features/settings/components/SettingsModal'
 import {
@@ -16,9 +16,50 @@ import {
   pageLead,
   pageTitle,
   settingsBtnGhost,
-  settingsBtnPrimary,
+  settingsSave,
   supportPage,
 } from '@/features/settings/lib/tw'
+
+function CompareCell({ value, emphasize }: { value: string; emphasize?: boolean }) {
+  const isYes = value === 'Yes'
+  const isEmpty = value === '—'
+
+  if (isYes) {
+    return (
+      <span
+        className={cn(
+          'inline-flex size-7 items-center justify-center rounded-full',
+          emphasize
+            ? 'bg-[rgba(109,75,240,0.12)] text-brand'
+            : 'bg-[#ecfdf3] text-[#027a48]',
+        )}
+      >
+        <Check size={15} strokeWidth={2.5} aria-hidden />
+        <span className="sr-only">Yes</span>
+      </span>
+    )
+  }
+
+  if (isEmpty) {
+    return (
+      <span className="inline-flex size-7 items-center justify-center rounded-full bg-soft text-faint dark:bg-[#1a2438]">
+        <Minus size={14} aria-hidden />
+        <span className="sr-only">Not included</span>
+      </span>
+    )
+  }
+
+  return (
+    <span
+      className={cn(
+        'text-[14px] font-650 tabular-nums',
+        emphasize ? 'text-brand-dark' : 'text-ink',
+      )}
+    >
+      {value}
+    </span>
+  )
+}
 
 export function PlansPage() {
   const { settings, persist } = useSettings()
@@ -49,7 +90,7 @@ export function PlansPage() {
           </p>
         </div>
         <div
-          className="inline-flex rounded-full border border-line bg-white p-1 dark:bg-[#121a2b]"
+          className="inline-flex rounded-full border border-line bg-white p-1 shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:bg-[#121a2b]"
           role="group"
           aria-label="Billing cycle"
         >
@@ -59,16 +100,21 @@ export function PlansPage() {
               type="button"
               aria-pressed={cycle === item}
               className={cn(
-                'h-[32px] rounded-full px-3.5 text-[12.5px] font-650 capitalize',
+                'h-[34px] rounded-full px-3.5 text-[12.5px] font-650 capitalize transition-[background,color,transform] duration-200',
                 cycle === item
-                  ? 'bg-brand-grad bg-origin-border text-white'
-                  : 'text-muted hover:text-brand-dark',
+                  ? 'bg-ink text-white'
+                  : 'text-muted hover:bg-soft hover:text-brand-dark',
               )}
               onClick={() => setCycle(item)}
             >
               {item}
               {item === 'yearly' ? (
-                <span className={cn('ml-1.5', cycle === item ? 'text-white/80' : 'text-brand')}>
+                <span
+                  className={cn(
+                    'ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold tracking-[0.02em]',
+                    cycle === item ? 'bg-white/15 text-white' : 'bg-lavender text-brand',
+                  )}
+                >
                   −20%
                 </span>
               ) : null}
@@ -77,14 +123,19 @@ export function PlansPage() {
         </div>
       </header>
 
-      <p className="mb-4 text-[13px] text-muted">
-        You are on <strong className="text-ink">{PLAN_LABEL[current]}</strong>
-        {' · '}
-        {settings.billing.creditsLeft} credits left this month.
-      </p>
+      <div className="mb-5 inline-flex flex-wrap items-center gap-2 rounded-[12px] border border-line bg-white px-3.5 py-2 text-[13px] text-muted shadow-[0_1px_2px_rgba(16,24,40,0.03)] dark:bg-[#121a2b]">
+        <span className="inline-flex size-6 items-center justify-center rounded-full bg-lavender text-brand">
+          <Sparkles size={13} aria-hidden />
+        </span>
+        <span>
+          You are on <strong className="text-ink">{PLAN_LABEL[current]}</strong>
+          {' · '}
+          {settings.billing.creditsLeft} credits left this month
+        </span>
+      </div>
 
-      <div className="grid grid-cols-3 gap-4 max-960:grid-cols-1">
-        {APP_PLANS.map((plan) => {
+      <div className="grid grid-cols-3 items-stretch gap-4 max-960:grid-cols-1">
+        {APP_PLANS.map((plan, index) => {
           const price = cycle === 'yearly' ? plan.yearly : plan.monthly
           const isCurrent = plan.id === current
           const selectable = plan.id === 'free' || plan.id === 'pro'
@@ -92,11 +143,15 @@ export function PlansPage() {
           return (
             <article
               key={plan.id}
+              style={{ animationDelay: `${index * 60}ms` }}
               className={cn(
-                'relative flex flex-col overflow-hidden rounded-[18px] border bg-white p-5 dark:bg-[#121a2b]',
+                'group relative flex flex-col overflow-hidden rounded-[20px] border bg-white p-5 transition-[transform,box-shadow,border-color] duration-200 ease-[ease] dark:bg-[#121a2b]',
+                'hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-20px_rgba(16,24,40,0.22)]',
+                'motion-safe:animate-[mission-pillar-in_0.45s_ease_both]',
                 plan.recommended
-                  ? 'border-[rgba(109,75,240,0.28)] shadow-[0_12px_32px_-18px_rgba(109,75,240,0.45)]'
-                  : 'border-line',
+                  ? 'border-[rgba(109,75,240,0.35)] shadow-[0_14px_40px_-22px_rgba(109,75,240,0.5)] hover:border-[rgba(109,75,240,0.5)]'
+                  : 'border-line hover:border-[#ddd4ff]',
+                isCurrent && !plan.recommended && 'ring-1 ring-[rgba(16,24,40,0.06)]',
               )}
             >
               {plan.recommended ? (
@@ -105,47 +160,79 @@ export function PlansPage() {
                   aria-hidden
                 />
               ) : null}
-              <p className="text-[11px] font-bold tracking-[0.06em] text-brand uppercase">
-                {plan.eyebrow}
-              </p>
-              <h2 className="mt-1.5 text-[22px] tracking-[-0.03em] text-ink">{plan.name}</h2>
-              <p className="mt-1 min-h-[44px] text-[13px] leading-normal text-muted">
+
+              <div className="flex items-start justify-between gap-2">
+                <p className="text-[11px] font-bold tracking-[0.06em] text-brand uppercase">
+                  {plan.eyebrow}
+                </p>
+                {plan.recommended ? (
+                  <span className="inline-flex items-center rounded-full bg-lavender px-2 py-0.5 text-[10px] font-bold tracking-[0.02em] text-brand-dark uppercase">
+                    Best value
+                  </span>
+                ) : null}
+                {isCurrent ? (
+                  <span className="inline-flex items-center rounded-full bg-soft px-2 py-0.5 text-[10px] font-bold tracking-[0.02em] text-muted uppercase dark:bg-[#1a2438]">
+                    Active
+                  </span>
+                ) : null}
+              </div>
+
+              <h2 className="mt-2 text-[24px] tracking-[-0.03em] text-ink">{plan.name}</h2>
+              <p className="mt-1.5 min-h-[44px] text-[13.5px] leading-[1.5] text-muted">
                 {plan.description}
               </p>
-              <p className="mt-4 flex items-baseline gap-1">
-                <strong className="text-[32px] tracking-[-0.04em] text-ink">{price}</strong>
-                <span className="text-[13px] text-muted">{plan.period}</span>
-              </p>
-              <p className="mt-1 text-[12.5px] text-muted">
-                {plan.credits === 'custom' ? 'Custom credits' : `${plan.credits} credits / month`}
-              </p>
-              <ul className="mt-4 mb-5 grid flex-1 gap-2">
+
+              <div className="mt-5 rounded-[14px] bg-soft px-3.5 py-3 dark:bg-[#1a2438]">
+                <p className="flex items-baseline gap-1">
+                  <strong className="text-[34px] tracking-[-0.04em] text-ink transition-[transform] duration-200 group-hover:scale-[1.02]">
+                    {price}
+                  </strong>
+                  <span className="text-[13px] text-muted">{plan.period}</span>
+                </p>
+                <p className="mt-1 text-[12.5px] text-muted">
+                  {plan.credits === 'custom'
+                    ? 'Custom credits'
+                    : `${plan.credits.toLocaleString()} credits / month`}
+                </p>
+              </div>
+
+              <ul className="mt-4 mb-5 grid flex-1 gap-2.5">
                 {plan.features.map((feature) => (
                   <li
                     key={feature}
-                    className="flex items-start gap-2 text-[13px] leading-normal text-body"
+                    className="flex items-start gap-2.5 text-[13.5px] leading-normal text-body"
                   >
-                    <Check size={15} className="mt-0.5 shrink-0 text-brand" aria-hidden />
+                    <span className="mt-0.5 inline-flex size-[18px] shrink-0 items-center justify-center rounded-full bg-lavender text-brand">
+                      <Check size={12} strokeWidth={2.75} aria-hidden />
+                    </span>
                     {feature}
                   </li>
                 ))}
               </ul>
+
               {selectable ? (
                 <button
                   type="button"
                   className={cn(
-                    isCurrent ? settingsBtnGhost : settingsBtnPrimary,
-                    'mt-auto h-[38px] w-full',
+                    isCurrent ? settingsBtnGhost : settingsSave,
+                    'mt-auto h-[40px] w-full transition-[transform,filter] duration-150 hover:enabled:-translate-y-px',
                   )}
                   disabled={isCurrent}
                   onClick={() => setConfirm(plan.id === 'free' ? 'free' : 'pro')}
                 >
-                  {isCurrent ? 'Current plan' : plan.id === 'free' ? 'Switch to Free' : 'Upgrade to Builder'}
+                  {isCurrent
+                    ? 'Current plan'
+                    : plan.id === 'free'
+                      ? 'Switch to Free'
+                      : 'Upgrade to Builder'}
                 </button>
               ) : (
                 <a
                   href="mailto:sales@coderz.dev"
-                  className={`${settingsBtnGhost} mt-auto h-[38px] w-full no-underline`}
+                  className={cn(
+                    settingsBtnGhost,
+                    'mt-auto h-[40px] w-full no-underline transition-transform duration-150 hover:-translate-y-px',
+                  )}
                 >
                   Talk to sales
                 </a>
@@ -155,27 +242,88 @@ export function PlansPage() {
         })}
       </div>
 
-      <section className="mt-8 overflow-hidden rounded-[16px] border border-line bg-white dark:bg-[#121a2b]">
-        <div className="border-b border-line px-[18px] py-3.5">
-          <h2 className="text-[15px] font-650 text-ink">Compare at a glance</h2>
+      <section className="mt-10 overflow-hidden rounded-[20px] border border-line bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:bg-[#121a2b]">
+        <div className="border-b border-line bg-[linear-gradient(180deg,#fbfafd_0%,#ffffff_100%)] px-5 py-4 dark:bg-none">
+          <p className="text-[11px] font-bold tracking-[0.06em] text-brand uppercase">
+            Comparison
+          </p>
+          <h2 className="mt-1 text-[18px] tracking-[-0.02em] text-ink">Compare at a glance</h2>
+          <p className="mt-1 max-w-[52ch] text-[13px] leading-normal text-muted">
+            See what changes when you move up a tier—credits, privacy, seats, and support.
+          </p>
         </div>
+
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-[13px]">
+          <table className="w-full min-w-[640px] border-collapse text-[13px]">
             <thead>
               <tr>
-                <th className="px-[18px] py-3 text-left font-semibold text-muted"> </th>
-                <th className="px-[18px] py-3 text-left font-semibold text-ink">Free</th>
-                <th className="px-[18px] py-3 text-left font-semibold text-ink">Builder</th>
-                <th className="px-[18px] py-3 text-left font-semibold text-ink">Studio</th>
+                <th
+                  scope="col"
+                  className="w-[32%] px-5 py-4 text-left text-[12px] font-semibold tracking-[0.02em] text-muted"
+                >
+                  Feature
+                </th>
+                {(['Free', 'Builder', 'Studio'] as const).map((name) => {
+                  const isBuilder = name === 'Builder'
+                  return (
+                    <th
+                      key={name}
+                      scope="col"
+                      className={cn(
+                        'px-5 py-4 text-center',
+                        isBuilder && 'bg-[rgba(109,75,240,0.04)] dark:bg-[rgba(109,75,240,0.1)]',
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          'inline-flex flex-col items-center gap-1',
+                          isBuilder ? 'text-brand-dark' : 'text-ink',
+                        )}
+                      >
+                        <span className="text-[14px] font-650 tracking-[-0.02em]">{name}</span>
+                        {isBuilder ? (
+                          <span className="rounded-full bg-lavender px-2 py-0.5 text-[9.5px] font-bold tracking-[0.04em] text-brand uppercase">
+                            Recommended
+                          </span>
+                        ) : (
+                          <span className="h-[18px]" aria-hidden />
+                        )}
+                      </span>
+                    </th>
+                  )
+                })}
               </tr>
             </thead>
             <tbody>
-              {COMPARE_ROWS.map((row) => (
-                <tr key={row.label} className="border-t border-line">
-                  <td className="px-[18px] py-3 text-muted">{row.label}</td>
-                  <td className="px-[18px] py-3 text-body">{row.free}</td>
-                  <td className="px-[18px] py-3 font-medium text-ink">{row.pro}</td>
-                  <td className="px-[18px] py-3 text-body">{row.studio}</td>
+              {COMPARE_ROWS.map((row, rowIndex) => (
+                <tr
+                  key={row.label}
+                  className={cn(
+                    'border-t border-line transition-colors duration-150 hover:bg-[rgba(244,241,255,0.45)] dark:hover:bg-[rgba(109,75,240,0.08)]',
+                    rowIndex % 2 === 1 && 'bg-[#fcfcfd] dark:bg-transparent',
+                  )}
+                >
+                  <th
+                    scope="row"
+                    className="px-5 py-3.5 text-left text-[13.5px] font-medium text-body"
+                  >
+                    {row.label}
+                  </th>
+                  <td className="px-5 py-3.5 text-center align-middle">
+                    <span className="inline-flex justify-center">
+                      <CompareCell value={row.free} />
+                    </span>
+                  </td>
+                  <td className="bg-[rgba(109,75,240,0.04)] px-5 py-3.5 text-center align-middle dark:bg-[rgba(109,75,240,0.1)]">
+                    <span className="inline-flex justify-center">
+                      <CompareCell value={row.pro} emphasize />
+                    </span>
+                  </td>
+                  <td className="px-5 py-3.5 text-center align-middle">
+                    <span className="inline-flex justify-center">
+                      <CompareCell value={row.studio} />
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -197,11 +345,7 @@ export function PlansPage() {
               <button type="button" className={settingsBtnGhost} onClick={() => setConfirm(null)}>
                 Cancel
               </button>
-              <button
-                type="button"
-                className={settingsBtnPrimary}
-                onClick={() => applyPlan(confirm)}
-              >
+              <button type="button" className={settingsSave} onClick={() => applyPlan(confirm)}>
                 Confirm
               </button>
             </>

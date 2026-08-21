@@ -74,13 +74,13 @@ export function UserAccountMenu({ collapsed }: UserAccountMenuProps) {
   const renderAvatar = () =>
     settings.profile.avatarDataUrl ? (
       <img
-        className="h-8 w-8 shrink-0 rounded-full object-cover p-0"
+        className="h-7 w-7 shrink-0 rounded-full object-cover p-0"
         src={settings.profile.avatarDataUrl}
         alt=""
       />
     ) : (
       <span
-        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(145deg,#1f2a44,#0e1b3d)] text-11 font-bold text-white"
+        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(145deg,#1f2a44,#0e1b3d)] text-[10px] font-bold text-white"
         aria-hidden="true"
       >
         {initials}
@@ -210,12 +210,12 @@ export function UserAccountMenu({ collapsed }: UserAccountMenuProps) {
       <button
         type="button"
         className={cn(
-          'flex w-full cursor-pointer items-center gap-2.5 rounded-[14px] border border-line bg-white p-2 text-left text-inherit transition-[border-color,background] duration-150 ease-[ease]',
+          'flex w-full cursor-pointer items-center gap-2 rounded-[11px] border border-line bg-white p-1.5 text-left text-inherit transition-[border-color,background] duration-150 ease-[ease]',
           'hover:border-[#ddd4ff] hover:bg-lavender',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgba(109,75,240,0.35)]',
           'dark:border-line dark:bg-[#121a2b] dark:text-ink',
           open && 'border-[#ddd4ff] bg-lavender',
-          collapsed && 'mx-auto h-12 w-12 justify-center rounded-xl p-0',
+          collapsed && 'mx-auto h-10 w-10 justify-center rounded-[11px] p-0',
         )}
         aria-haspopup="menu"
         aria-expanded={open}
@@ -224,14 +224,14 @@ export function UserAccountMenu({ collapsed }: UserAccountMenuProps) {
         onClick={() => setOpen((value) => !value)}
       >
         {renderAvatar()}
-        <span className={cn('grid min-w-0 flex-1 gap-0.5', collapsed && 'hidden')}>
-          <strong className="overflow-hidden text-ellipsis whitespace-nowrap text-12.5">
+        <span className={cn('grid min-w-0 flex-1 gap-0', collapsed && 'hidden')}>
+          <strong className="overflow-hidden text-ellipsis whitespace-nowrap text-[12px] leading-[1.2]">
             {displayName}
           </strong>
-          <small className="text-11 text-muted">{settings.profile.email}</small>
+          <small className="text-[10.5px] text-muted">{settings.profile.email}</small>
         </span>
         <ChevronsUpDown
-          size={14}
+          size={13}
           className={cn(
             'shrink-0 text-faint transition-transform duration-[180ms] ease-[ease]',
             open && 'rotate-180',

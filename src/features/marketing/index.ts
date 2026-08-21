@@ -1,2 +1,5 @@
 export { LandingPage } from './pages/LandingPage'
 export { PricingPage } from './pages/PricingPage'
+export { VsChatgptPage } from './pages/VsChatgptPage'
+export { VsManusPage } from './pages/VsManusPage'
+export { VsLovablePage } from './pages/VsLovablePage'

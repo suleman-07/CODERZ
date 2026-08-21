@@ -20,13 +20,11 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    title: 'Solutions',
+    title: 'Compare',
     links: [
-      { label: 'Startups', href: '#solutions' },
-      { label: 'Product teams', href: '#solutions' },
-      { label: 'Agencies', href: '#solutions' },
-      { label: 'Internal tools', href: '#solutions' },
-      { label: 'Enterprise', href: '#' },
+      { label: 'Vs ChatGPT', href: '/compare/vs-chatgpt' },
+      { label: 'Vs Manus', href: '/compare/vs-manus' },
+      { label: 'Vs Lovable', href: '/compare/vs-lovable' },
     ],
   },
   {

@@ -41,7 +41,7 @@ export function ResetPasswordPage() {
   return (
     <AuthCard
       title="Set a new password"
-      subtitle="Choose a strong password to secure your Flokana account."
+      subtitle="Choose a strong password to secure your Coderz account."
       footer={
         <p>
           <Link to="/login">Back to sign in</Link>

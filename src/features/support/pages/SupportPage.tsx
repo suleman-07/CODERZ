@@ -4,29 +4,23 @@ import { ChevronLeft, ChevronRight, Plus, Search, X } from 'lucide-react'
 import { SupportState, TicketTableSkeleton } from '@/features/support/components/SupportState'
 import { TicketTable } from '@/features/support/components/TicketTable'
 import { useSupport } from '@/features/support/hooks/useSupport'
-import {
-  CATEGORY_LABELS,
-  STATUS_LABELS,
-} from '@/features/support/constants/tickets'
-import type { TicketStatus } from '@/features/support/types'
+import { displayTicketStatus } from '@/features/support/lib/format'
+import { CATEGORY_LABELS } from '@/features/support/constants/tickets'
 import { cn } from '@/shared/lib/cn'
 import {
   pageEyebrow,
   pageHeader,
   pageLead,
   pageTitle,
-  settingsBtnPrimary,
+  settingsSave,
   supportPage,
 } from '@/features/settings/lib/tw'
 
 const PAGE_SIZE = 5
 
-const STATUS_FILTERS: { id: 'all' | TicketStatus; label: string }[] = [
+const STATUS_FILTERS: { id: 'all' | 'open' | 'closed'; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'open', label: 'Open' },
-  { id: 'in_progress', label: 'In progress' },
-  { id: 'waiting', label: 'Waiting' },
-  { id: 'resolved', label: 'Resolved' },
   { id: 'closed', label: 'Closed' },
 ]
 
@@ -34,20 +28,21 @@ export function SupportPage() {
   const navigate = useNavigate()
   const { tickets, status, error, reload } = useSupport()
   const [query, setQuery] = useState('')
-  const [statusFilter, setStatusFilter] = useState<'all' | TicketStatus>('all')
+  const [statusFilter, setStatusFilter] = useState<'all' | 'open' | 'closed'>('all')
   const [page, setPage] = useState(1)
 
   const filteredTickets = useMemo(() => {
     const q = query.trim().toLowerCase()
     return tickets.filter((ticket) => {
       const matchesStatus =
-        statusFilter === 'all' || ticket.status === statusFilter
+        statusFilter === 'all' ||
+        displayTicketStatus(ticket.status) === statusFilter
       const matchesQuery =
         !q ||
         ticket.id.toLowerCase().includes(q) ||
         ticket.subject.toLowerCase().includes(q) ||
         CATEGORY_LABELS[ticket.category].toLowerCase().includes(q) ||
-        STATUS_LABELS[ticket.status].toLowerCase().includes(q)
+        displayTicketStatus(ticket.status).includes(q)
       return matchesStatus && matchesQuery
     })
   }, [query, statusFilter, tickets])
@@ -78,12 +73,12 @@ export function SupportPage() {
           <p className={pageEyebrow}>Help</p>
           <h1 className={pageTitle}>Help & Support</h1>
           <p className={pageLead}>
-            Manage your support tickets and get help from the Flokana team.
+            Manage your support tickets and get help from the Coderz team.
           </p>
         </div>
         <Link
           to="/app/support/new"
-          className={`${settingsBtnPrimary} h-[38px] px-[14px] no-underline`}
+          className={`${settingsSave} no-underline`}
         >
           <Plus size={16} aria-hidden="true" />
           Create Support Ticket
@@ -153,7 +148,7 @@ export function SupportPage() {
                     className={cn(
                       'h-[32px] rounded-full border px-3 text-[12.5px] font-650 transition-[background,border-color,color] duration-150',
                       statusFilter === item.id
-                        ? 'border-transparent bg-brand-grad text-white'
+                        ? 'border-transparent bg-brand-grad bg-origin-border text-white'
                         : 'border-line bg-white text-muted hover:border-[rgba(109,75,240,0.28)] hover:bg-lavender hover:text-brand-dark dark:bg-[#121a2b]',
                     )}
                     onClick={() => setStatusFilter(item.id)}
@@ -208,7 +203,7 @@ export function SupportPage() {
                         className={cn(
                           'grid size-8 place-items-center rounded-[10px] border text-[13px] font-650 transition-[background,border-color,color] duration-150',
                           page === pageNumber
-                            ? 'border-transparent bg-brand-grad text-white'
+                            ? 'border-transparent bg-ink text-white'
                             : 'border-line bg-white text-muted hover:border-[rgba(109,75,240,0.28)] hover:bg-lavender hover:text-brand-dark dark:bg-[#121a2b]',
                         )}
                         onClick={() => setPage(pageNumber)}

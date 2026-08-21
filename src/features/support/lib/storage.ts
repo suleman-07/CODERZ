@@ -42,7 +42,7 @@ function normalizeMessage(raw: unknown, index: number): TicketMessage | null {
       typeof raw.authorName === 'string' && raw.authorName.trim()
         ? raw.authorName
         : raw.author === 'support'
-          ? 'Flokana Support'
+          ? 'Coderz Support'
           : 'You',
     body: raw.body.trim(),
     createdAt:
@@ -84,6 +84,7 @@ function normalizeTicket(raw: unknown): SupportTicket | null {
       typeof raw.updatedAt === 'string'
         ? raw.updatedAt
         : messages[messages.length - 1].createdAt,
+    ...(typeof raw.lastViewedAt === 'string' ? { lastViewedAt: raw.lastViewedAt } : {}),
     messages,
   }
 }

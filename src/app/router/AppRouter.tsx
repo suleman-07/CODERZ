@@ -3,7 +3,7 @@ import { MarketingLayout } from '@/app/layouts/MarketingLayout'
 import { AppShellLayout } from '@/app/layouts/AppShellLayout'
 import { AuthLayout } from '@/app/layouts/AuthLayout'
 import { GuestRoute, ProtectedRoute } from '@/app/router/ProtectedRoute'
-import { LandingPage, PricingPage } from '@/features/marketing'
+import { LandingPage, PricingPage, VsChatgptPage, VsLovablePage, VsManusPage } from '@/features/marketing'
 import {
   ForgotPasswordPage,
   LoginPage,
@@ -15,6 +15,7 @@ import {
   ProjectsPage,
   ProjectWorkspacePage,
 } from '@/features/projects'
+import { CreditsPage, PlansPage } from '@/features/billing'
 import { SettingsPage } from '@/features/settings'
 import {
   CreateTicketPage,
@@ -40,6 +41,18 @@ const router = createBrowserRouter([
       {
         path: 'pricing',
         element: <PricingPage />,
+      },
+      {
+        path: 'compare/vs-chatgpt',
+        element: <VsChatgptPage />,
+      },
+      {
+        path: 'compare/vs-lovable',
+        element: <VsLovablePage />,
+      },
+      {
+        path: 'compare/vs-manus',
+        element: <VsManusPage />,
       },
     ],
   },
@@ -89,6 +102,14 @@ const router = createBrowserRouter([
           {
             path: 'settings',
             element: <SettingsPage />,
+          },
+          {
+            path: 'plans',
+            element: <PlansPage />,
+          },
+          {
+            path: 'credits',
+            element: <CreditsPage />,
           },
           {
             path: 'team',

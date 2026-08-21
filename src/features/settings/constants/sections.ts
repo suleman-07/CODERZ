@@ -41,7 +41,7 @@ export const SETTINGS_SECTIONS: SettingsSection[] = [
   {
     id: 'notifications',
     label: 'Notifications',
-    description: 'Choose what Flokana emails and alerts you about.',
+    description: 'Choose what Coderz emails and alerts you about.',
     icon: Bell,
   },
   {

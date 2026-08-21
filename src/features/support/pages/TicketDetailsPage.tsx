@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -13,7 +13,7 @@ import { TicketThread } from '@/features/support/components/TicketThread'
 import { SupportState } from '@/features/support/components/SupportState'
 import { useSupport } from '@/features/support/hooks/useSupport'
 import { useSettings } from '@/features/settings/hooks/useSettings'
-import { formatTicketDateTime } from '@/features/support/lib/format'
+import { formatTicketDate, displayTicketStatus, hasSupportReply, isTicketClosed } from '@/features/support/lib/format'
 import {
   pageEyebrow,
   pageHeader,
@@ -78,7 +78,7 @@ function TicketInfoCard({ ticket }: { ticket: SupportTicket }) {
 
         <div className="flex flex-1 flex-col gap-4 px-[18px] py-4">
           <MetaRow icon={<CircleDot size={14} aria-hidden />} label="Status">
-            <TicketBadge kind="status" value={ticket.status} />
+            <TicketBadge kind="status" value={displayTicketStatus(ticket.status)} />
           </MetaRow>
           <MetaRow icon={<Tag size={14} aria-hidden />} label="Category">
             <TicketBadge kind="category" value={ticket.category} />
@@ -86,19 +86,22 @@ function TicketInfoCard({ ticket }: { ticket: SupportTicket }) {
           <div className="h-px bg-line" />
           <MetaRow icon={<Calendar size={14} aria-hidden />} label="Created">
             <strong className="block text-[12.5px] font-650 leading-snug text-ink">
-              {formatTicketDateTime(ticket.createdAt)}
+              {formatTicketDate(ticket.createdAt)}
             </strong>
           </MetaRow>
           <MetaRow icon={<Clock3 size={14} aria-hidden />} label="Updated">
             <strong className="block text-[12.5px] font-650 leading-snug text-ink">
-              {formatTicketDateTime(ticket.updatedAt)}
+              {formatTicketDate(ticket.updatedAt)}
             </strong>
           </MetaRow>
 
           <div className="mt-auto rounded-[14px] bg-[linear-gradient(180deg,#f7f4ff_0%,#fafbfd_100%)] px-3.5 py-3.5 dark:bg-[rgba(109,75,240,0.12)]">
             <p className="text-[12.5px] leading-[1.5] text-muted">
-              We typically reply within one business day. Keep this ticket
-              open until the issue is resolved.
+              {isTicketClosed(ticket.status)
+                ? ticket.status === 'resolved'
+                  ? 'This ticket was marked as resolved. Reopen by creating a new support request if you need more help.'
+                  : 'This ticket is closed. Create a new ticket if you need further assistance.'
+                : 'We typically reply within one business day. Mark the ticket resolved once your issue is fixed.'}
             </p>
           </div>
         </div>
@@ -111,14 +114,37 @@ export function TicketDetailsPage() {
   const { ticketId = '' } = useParams()
   const navigate = useNavigate()
   const { settings } = useSettings()
-  const { tickets, status, error, reload, addReply } = useSupport()
+  const { tickets, status, error, reload, addReply, markViewed, closeTicket } = useSupport()
   const [sending, setSending] = useState(false)
+  const [resolving, setResolving] = useState(false)
   const [replyError, setReplyError] = useState('')
 
   const ticket = useMemo(
     () => tickets.find((item) => item.id === ticketId),
     [tickets, ticketId],
   )
+
+  useEffect(() => {
+    if (status === 'ready' && ticket) markViewed(ticket.id)
+  }, [markViewed, status, ticket])
+
+  const handleResolve = (resolution: 'resolved' | 'closed') => {
+    if (!ticket) return
+    setResolving(true)
+    setReplyError('')
+
+    window.setTimeout(() => {
+      try {
+        closeTicket(ticket.id, resolution)
+      } catch (err) {
+        setReplyError(
+          err instanceof Error ? err.message : 'Could not update this ticket.',
+        )
+      } finally {
+        setResolving(false)
+      }
+    }, 180)
+  }
 
   const handleSend = (body: string) => {
     if (!ticket) return
@@ -146,7 +172,7 @@ export function TicketDetailsPage() {
           <h1 className={pageTitle}>{ticket?.subject ?? 'Ticket details'}</h1>
           <p className={pageLead}>
             {ticket
-              ? `${ticket.id} · Conversation with Flokana Support`
+              ? `${ticket.id} · Conversation with Coderz Support`
               : 'Review ticket details and continue the conversation.'}
           </p>
         </div>
@@ -189,11 +215,14 @@ export function TicketDetailsPage() {
           <section className={`${settingsPanel} flex h-full flex-col`} aria-labelledby="support-thread-title">
             <div className={settingsPanelIntro}>
               <h2 id="support-thread-title" className={settingsPanelTitle}>
-                Conversation
+                {hasSupportReply(ticket) ? 'Latest support reply' : 'Ticket status'}
               </h2>
               <p className={settingsPanelDesc}>
-                {ticket.messages.length} message
-                {ticket.messages.length === 1 ? '' : 's'}
+                {isTicketClosed(ticket.status)
+                  ? 'This ticket is complete'
+                  : hasSupportReply(ticket)
+                    ? 'Review the latest response from our team'
+                    : 'Waiting for a response from Coderz Support'}
               </p>
             </div>
             {replyError ? (
@@ -203,10 +232,10 @@ export function TicketDetailsPage() {
             ) : null}
             <TicketThread
               ticket={ticket}
-              userName={settings.profile.name}
-              userAvatar={settings.profile.avatarDataUrl}
               sending={sending}
+              resolving={resolving}
               onSend={handleSend}
+              onResolve={handleResolve}
             />
           </section>
 

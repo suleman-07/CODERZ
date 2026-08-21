@@ -19,5 +19,5 @@ export interface Connector {
   popular?: boolean
 }
 
-export const CONNECTORS_STORAGE_KEY = 'flokana.connectors'
-export const CONNECTORS_CHANGED_EVENT = 'flokana:connectors-changed'
+export const CONNECTORS_STORAGE_KEY = 'Coderz.connectors'
+export const CONNECTORS_CHANGED_EVENT = 'Coderz:connectors-changed'

@@ -66,7 +66,7 @@ export function TemplatesPage() {
             Templates
           </h1>
           <p className="mt-2 max-w-[48ch] text-[15px] leading-[1.5] text-body">
-            Start faster with ready-made app shells. Pick a template and Flokana
+            Start faster with ready-made app shells. Pick a template and Coderz
             scaffolds the rest.
           </p>
         </div>

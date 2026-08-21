@@ -1,36 +1,50 @@
 import { type FormEvent, useState } from 'react'
-import { Send } from 'lucide-react'
-import { getInitials } from '@/features/settings/constants/defaults'
-import { formatTicketDateTime } from '@/features/support/lib/format'
+import { Clock3, MessageSquare, Send, XCircle } from 'lucide-react'
+import { SettingsModal } from '@/features/settings/components/SettingsModal'
+import {
+  canResolveTicket,
+  formatTicketDate,
+  formatTicketDateTime,
+  getLatestSupportMessage,
+  hasSupportReply,
+  isTicketClosed,
+} from '@/features/support/lib/format'
 import type { SupportTicket } from '@/features/support/types'
-import { cn } from '@/shared/lib/cn'
 import {
   settingsBannerError,
-  settingsCard,
-  settingsField,
+  settingsBannerSuccess,
+  settingsBtnGhost,
   settingsBtnPrimary,
+  settingsField,
+  settingsSave,
   settingsStack,
   settingsTextarea,
 } from '@/features/settings/lib/tw'
 
 interface TicketThreadProps {
   ticket: SupportTicket
-  userName: string
-  userAvatar?: string | null
   sending: boolean
+  resolving?: boolean
   onSend: (body: string) => void
+  onResolve: (resolution: 'resolved' | 'closed') => void
 }
 
 export function TicketThread({
   ticket,
-  userName,
-  userAvatar,
   sending,
+  resolving = false,
   onSend,
+  onResolve,
 }: TicketThreadProps) {
   const [reply, setReply] = useState('')
   const [error, setError] = useState('')
-  const canReply = ticket.status !== 'resolved' && ticket.status !== 'closed'
+  const [showReply, setShowReply] = useState(false)
+  const [showCloseConfirm, setShowCloseConfirm] = useState(false)
+
+  const closed = isTicketClosed(ticket.status)
+  const latestAdminReply = getLatestSupportMessage(ticket)
+  const awaitingAdmin = !hasSupportReply(ticket)
+  const showActions = canResolveTicket(ticket)
 
   const handleSend = (event: FormEvent) => {
     event.preventDefault()
@@ -43,92 +57,127 @@ export function TicketThread({
     setError('')
     onSend(body)
     setReply('')
+    setShowReply(false)
+  }
+
+  const confirmClose = () => {
+    setShowCloseConfirm(false)
+    onResolve('closed')
   }
 
   return (
     <div className={settingsStack}>
-      <div className={`${settingsCard} gap-[14px]`}>
-        {ticket.messages.map((message) => {
-          const isSupport = message.author === 'support'
-          const name = isSupport ? message.authorName : userName
-          const initials = getInitials(name)
-
-          return (
-            <article
-              key={message.id}
-              className={cn('flex items-start gap-3', isSupport && 'group/support')}
+      {awaitingAdmin ? (
+        <div className="rounded-[16px] border border-line bg-white p-[18px] shadow-[0_1px_2px_rgba(16,24,40,0.03)] dark:border-line dark:bg-[#121a2b]">
+          <div className="flex items-start gap-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-lavender text-brand">
+              <Clock3 size={18} aria-hidden />
+            </span>
+            <div>
+              <h3 className="text-[14px] font-650 text-ink">Waiting for support</h3>
+              <p className="mt-1 text-[13px] leading-normal text-muted">
+                Your ticket has been submitted. Our team typically responds within one business
+                day. You will see the latest admin reply here once support responds.
+              </p>
+            </div>
+          </div>
+        </div>
+      ) : latestAdminReply ? (
+        <article className="rounded-[16px] border border-[#e7e0ff] bg-[linear-gradient(180deg,#faf8ff_0%,#ffffff_100%)] p-[18px] shadow-[0_1px_2px_rgba(16,24,40,0.03)] dark:border-[rgba(109,75,240,0.28)] dark:bg-[#121a2b]">
+          <header className="mb-3 flex items-center gap-2.5">
+            <span
+              className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-grad bg-origin-border text-sm font-bold text-white shadow-brand"
+              aria-hidden="true"
             >
-              {isSupport ? (
-                <span
-                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-[11px] bg-lavender text-base font-bold text-brand-dark"
-                  aria-hidden="true"
-                >
-                  ⁂
+              ⁂
+            </span>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <strong className="text-[13.5px] text-ink">{latestAdminReply.authorName}</strong>
+                <span className="inline-flex h-[18px] items-center rounded-full bg-lavender px-2 text-[10px] font-bold tracking-[0.02em] text-brand-dark uppercase">
+                  Admin
                 </span>
-              ) : userAvatar ? (
-                <img
-                  className="inline-flex size-9 shrink-0 rounded-[11px] object-cover"
-                  src={userAvatar}
-                  alt=""
-                />
-              ) : (
-                <span
-                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-[11px] bg-[linear-gradient(145deg,#1f2a44,#0e1b3d)] text-[11px] font-bold text-white"
-                  aria-hidden="true"
-                >
-                  {initials}
-                </span>
-              )}
-              <div
-                className={cn(
-                  'min-w-0 flex-1 rounded-[14px] border border-line bg-soft px-[14px] py-3 dark:border-line dark:bg-[#121a2b]',
-                  isSupport &&
-                    'border-[#e7e0ff] bg-[#faf8ff] dark:border-[rgba(109,75,240,0.28)] dark:bg-[rgba(109,75,240,0.12)]',
-                )}
-              >
-                <header className="mb-1.5 flex items-baseline justify-between gap-3 max-900:flex-col max-900:gap-0.5">
-                  <strong className="text-[13px] text-ink">{name}</strong>
-                  <time className="whitespace-nowrap text-xs text-muted" dateTime={message.createdAt}>
-                    {formatTicketDateTime(message.createdAt)}
-                  </time>
-                </header>
-                <p className="whitespace-pre-wrap text-[13.5px] leading-[1.55] text-body">
-                  {message.body}
-                </p>
-                {message.imageDataUrl ? (
-                  <a
-                    href={message.imageDataUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2.5 block w-fit"
-                  >
-                    <img
-                      src={message.imageDataUrl}
-                      alt={message.imageName || 'Attached screenshot'}
-                      className="max-h-[220px] max-w-full rounded-[10px] border border-line object-cover"
-                    />
-                  </a>
-                ) : null}
               </div>
-            </article>
-          )
-        })}
-      </div>
+              <time
+                className="mt-0.5 block text-[11.5px] text-muted"
+                dateTime={latestAdminReply.createdAt}
+              >
+                Latest reply · {formatTicketDate(latestAdminReply.createdAt)}
+              </time>
+            </div>
+          </header>
+          <p className="whitespace-pre-wrap text-[13.5px] leading-[1.55] text-body">
+            {latestAdminReply.body}
+          </p>
+          {latestAdminReply.imageDataUrl ? (
+            <a
+              href={latestAdminReply.imageDataUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 block w-fit"
+            >
+              <img
+                src={latestAdminReply.imageDataUrl}
+                alt={latestAdminReply.imageName || 'Attached screenshot'}
+                className="max-h-[220px] max-w-full rounded-[10px] border border-line object-cover"
+              />
+            </a>
+          ) : null}
+        </article>
+      ) : null}
 
-      {canReply ? (
-        <form className={settingsCard} onSubmit={handleSend}>
+      {showActions ? (
+        <div
+          className="rounded-[16px] border border-line bg-white p-[18px] dark:border-line dark:bg-[#121a2b]"
+          role="region"
+          aria-label="Ticket actions"
+        >
+          <p className="mb-3.5 text-[13px] text-muted">
+            Did this resolve your issue? Close the ticket, or send a reply if you still need help.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              className={`${settingsBtnPrimary} h-[36px] px-3.5`}
+              disabled={resolving}
+              onClick={() => setShowCloseConfirm(true)}
+            >
+              <XCircle size={15} aria-hidden />
+              Close Ticket
+            </button>
+            <button
+              type="button"
+              className={`${settingsBtnGhost} h-[36px] px-3.5`}
+              onClick={() => setShowReply((current) => !current)}
+            >
+              <MessageSquare size={15} aria-hidden />
+              {showReply ? 'Hide reply' : 'Reply'}
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      {!closed && (showReply || awaitingAdmin) ? (
+        <form
+          className="grid gap-4 rounded-[16px] border border-line bg-white p-[18px] shadow-[0_1px_2px_rgba(16,24,40,0.03)] dark:border-line dark:bg-[#121a2b]"
+          onSubmit={handleSend}
+        >
           {error ? (
             <div className={settingsBannerError} role="alert">
               {error}
             </div>
           ) : null}
           <label className={settingsField}>
-            <span>Reply</span>
+            <span>{awaitingAdmin ? 'Add more detail' : 'Your reply'}</span>
             <textarea
               className={settingsTextarea}
               rows={4}
               value={reply}
-              placeholder="Add more detail or a follow-up question…"
+              placeholder={
+                awaitingAdmin
+                  ? 'Share any extra context while you wait for support…'
+                  : 'Tell support what still needs to be fixed…'
+              }
               onChange={(event) => {
                 setReply(event.target.value)
                 if (error) setError('')
@@ -136,9 +185,22 @@ export function TicketThread({
             />
           </label>
           <div className="flex justify-end gap-2">
+            {showReply && !awaitingAdmin ? (
+              <button
+                type="button"
+                className={`${settingsBtnGhost} h-[38px] px-3.5`}
+                onClick={() => {
+                  setShowReply(false)
+                  setReply('')
+                  setError('')
+                }}
+              >
+                Cancel
+              </button>
+            ) : null}
             <button
               type="submit"
-              className={`${settingsBtnPrimary} h-[38px] px-[14px]`}
+              className={settingsSave}
               disabled={sending}
             >
               <Send size={14} aria-hidden="true" />
@@ -146,17 +208,53 @@ export function TicketThread({
             </button>
           </div>
         </form>
-      ) : (
-        <div
-          className="grid justify-items-center gap-2 rounded-[18px] border border-solid border-line bg-soft px-[18px] py-[18px] text-center dark:border-line dark:bg-[#121a2b]"
-          role="status"
-        >
-          <p className="max-w-[42ch] text-[13.5px] leading-[1.5] text-muted">
-            This ticket is {ticket.status === 'resolved' ? 'resolved' : 'closed'} and no longer
-            accepts replies.
-          </p>
+      ) : null}
+
+      {closed ? (
+        <div className={settingsBannerSuccess} role="status">
+          <strong className="font-650">
+            {ticket.status === 'resolved' ? 'Ticket resolved' : 'Ticket closed'}
+          </strong>
+          <span className="mt-0.5 block text-[12.5px] font-normal leading-[1.45]">
+            {latestAdminReply
+              ? `Last support reply on ${formatTicketDateTime(latestAdminReply.createdAt)}. This ticket no longer accepts new replies.`
+              : 'This ticket no longer accepts new replies.'}
+          </span>
         </div>
-      )}
+      ) : null}
+
+      {showCloseConfirm ? (
+        <SettingsModal
+          title="Close this ticket?"
+          description="You will not be able to send more replies after closing. Only close the ticket if you no longer need support on this issue."
+          onClose={() => setShowCloseConfirm(false)}
+          footer={
+            <>
+              <button
+                type="button"
+                className={`${settingsBtnGhost} h-[36px] px-3.5`}
+                disabled={resolving}
+                onClick={() => setShowCloseConfirm(false)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className={`${settingsBtnPrimary} h-[36px] px-3.5`}
+                disabled={resolving}
+                onClick={confirmClose}
+              >
+                {resolving ? 'Closing…' : 'Close ticket'}
+              </button>
+            </>
+          }
+        >
+          <p className="text-[13px] leading-normal text-muted">
+            Ticket <strong className="text-ink">{ticket.id}</strong> will be marked as closed in
+            your support list.
+          </p>
+        </SettingsModal>
+      ) : null}
     </div>
   )
 }

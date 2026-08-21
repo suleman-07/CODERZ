@@ -10,10 +10,10 @@ import { readAvatarFile } from '@/features/settings/lib/storage'
 import {
   settingsBannerError,
   settingsBtnGhost,
-  settingsBtnPrimary,
   settingsCard,
   settingsField,
   settingsInput,
+  settingsSave,
   settingsStack,
   settingsTextarea,
 } from '@/features/settings/lib/tw'
@@ -38,12 +38,16 @@ export function CreateTicketForm({
     const subject = draft.subject.trim()
     const description = draft.description.trim()
 
+    if (!subject) {
+      setError('Subject is required.')
+      return
+    }
     if (subject.length < 4) {
       setError('Enter a subject of at least 4 characters.')
       return
     }
-    if (description.length < 20) {
-      setError('Describe the issue in at least 20 characters.')
+    if (!draft.category) {
+      setError('Category is required.')
       return
     }
 
@@ -87,11 +91,18 @@ export function CreateTicketForm({
 
       <div className={settingsCard}>
         <label className={settingsField}>
-          <span>Subject</span>
+          <span>
+            Subject
+            <span className="ml-1 text-[#d92d20]" aria-hidden="true">
+              *
+            </span>
+          </span>
           <input
             className={settingsInput}
             value={draft.subject}
             placeholder="Short summary of the issue"
+            required
+            aria-required="true"
             onChange={(event) =>
               setDraft((prev) => ({ ...prev, subject: event.target.value }))
             }
@@ -99,11 +110,17 @@ export function CreateTicketForm({
         </label>
 
         <div className={settingsField}>
-          <span>Category</span>
+          <span>
+            Category
+            <span className="ml-1 text-[#d92d20]" aria-hidden="true">
+              *
+            </span>
+          </span>
           <ThemeSelect
             aria-label="Category"
             value={draft.category}
             options={TICKET_CATEGORIES}
+            placeholder="Select a category"
             disabled={submitting}
             onChange={(category: TicketCategory) =>
               setDraft((prev) => ({ ...prev, category }))
@@ -112,7 +129,10 @@ export function CreateTicketForm({
         </div>
 
         <label className={settingsField}>
-          <span>Description</span>
+          <span>
+            Description
+            <span className="ml-1 font-medium text-muted">(Optional)</span>
+          </span>
           <textarea
             className={settingsTextarea}
             rows={6}
@@ -125,7 +145,10 @@ export function CreateTicketForm({
         </label>
 
         <div className={settingsField}>
-          <span>Screenshot</span>
+          <span>
+            Screenshot
+            <span className="ml-1 font-medium text-muted">(Optional)</span>
+          </span>
           <input
             ref={fileInputRef}
             type="file"
@@ -184,7 +207,7 @@ export function CreateTicketForm({
         </button>
         <button
           type="submit"
-          className={`${settingsBtnPrimary} h-[38px] px-[14px]`}
+          className={settingsSave}
           disabled={submitting}
         >
           {submitting ? 'Submitting…' : 'Submit ticket'}

@@ -92,10 +92,28 @@ const config = {
           from: { opacity: '0', transform: 'translateY(10px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
+        'compare-in': {
+          from: { opacity: '0', transform: 'translateY(14px) scale(0.96)' },
+          to: { opacity: '1', transform: 'translateY(0) scale(1)' },
+        },
+        'compare-badge-in': {
+          from: { opacity: '0', transform: 'translate(-50%, 10px) scale(0.94)' },
+          to: { opacity: '1', transform: 'translate(-50%, 0) scale(1)' },
+        },
+        'compare-chips-in': {
+          from: { opacity: '0', transform: 'translateY(8px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
       },
       animation: {
         'mission-blob': 'mission-blob-float 10s ease-in-out infinite',
         'mission-pillar': 'mission-pillar-in 0.45s ease both',
+        'compare-in': 'compare-in 0.55s ease-out both',
+        'compare-in-2': 'compare-in 0.55s ease-out 0.1s both',
+        'compare-in-3': 'compare-in 0.55s ease-out 0.2s both',
+        'compare-in-4': 'compare-in 0.55s ease-out 0.3s both',
+        'compare-badge-in': 'compare-badge-in 0.5s ease-out 0.25s both',
+        'compare-chips-in': 'compare-chips-in 0.45s ease-out 0.4s both',
       },
     },
   },

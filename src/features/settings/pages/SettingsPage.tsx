@@ -295,7 +295,7 @@ export function SettingsPage() {
       setError('Type DELETE to confirm.')
       return
     }
-    localStorage.removeItem('flokana.settings')
+    localStorage.removeItem('Coderz.settings')
     setSettings(structuredClone(DEFAULT_SETTINGS))
     closeModal()
     window.location.href = '/'
@@ -314,7 +314,7 @@ export function SettingsPage() {
           <p className={pageEyebrow}>Account</p>
           <h1 className={pageTitle}>Settings</h1>
           <p className={pageLead}>
-            Manage your profile, workspace defaults, and billing for Flokana.
+            Manage your profile, workspace defaults, and billing for Coderz.
           </p>
         </div>
         {canSave && (
@@ -470,7 +470,7 @@ export function SettingsPage() {
                   <span>Username</span>
                   <div className="flex items-center overflow-hidden rounded-[11px] border border-line bg-white pl-3 transition-[border-color,box-shadow] duration-150 focus-within:border-[rgba(109,75,240,0.45)] focus-within:shadow-[0_0_0_3px_var(--lavender-glow)] dark:border-line dark:bg-[#121a2b] dark:text-ink">
                     <em className="shrink-0 not-italic text-[13px] text-faint">
-                      flokana.dev/
+                      Coderz.dev/
                     </em>
                     <input
                       className="h-10 w-full border-0 bg-transparent py-0 pl-0.5 text-[13.5px] text-ink shadow-none focus:shadow-none focus:outline-none dark:text-ink"
@@ -595,7 +595,7 @@ export function SettingsPage() {
               {(
                 [
                   ['buildComplete', 'Build complete', 'Get notified when a project finishes building.'],
-                  ['productUpdates', 'Product updates', 'New features and improvements from Flokana.'],
+                  ['productUpdates', 'Product updates', 'New features and improvements from Coderz.'],
                   ['weeklyDigest', 'Weekly digest', 'A summary of your projects and credit usage.'],
                   ['marketing', 'Tips & offers', 'Occasional product tips and partner offers.'],
                 ] as const

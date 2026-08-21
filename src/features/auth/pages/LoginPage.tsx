@@ -49,7 +49,7 @@ export function LoginPage() {
       subtitle="Sign in to continue to your automations."
       footer={
         <p>
-          New to Flokana? <Link to="/signup">Create an account</Link>
+          New to Coderz? <Link to="/signup">Create an account</Link>
         </p>
       }
     >

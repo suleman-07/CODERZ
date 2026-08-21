@@ -6,7 +6,7 @@ import { navLink, navLinkMobile, navLinkOpen } from '@/shared/lib/tw'
 import { MegaMenuItemRow, MegaMenuPromoCard } from './MegaMenuItemRow'
 
 const CLOSE_DELAY_MS = 160
-const MEGA_MENU_OPEN_EVENT = 'flokana:mega-menu-open'
+const MEGA_MENU_OPEN_EVENT = 'Coderz:mega-menu-open'
 
 interface MegaMenuProps {
   label: string

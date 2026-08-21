@@ -2,7 +2,10 @@ import { useNavigate } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { TicketBadge } from '@/features/support/components/TicketBadge'
 import { TicketId } from '@/features/support/components/TicketId'
-import { formatTicketDate } from '@/features/support/lib/format'
+import {
+  displayTicketStatus,
+  formatTicketDate,
+} from '@/features/support/lib/format'
 import type { SupportTicket } from '@/features/support/types'
 
 interface TicketTableProps {
@@ -43,12 +46,6 @@ export function TicketTable({ tickets }: TicketTableProps) {
               scope="col"
               className="whitespace-nowrap border-b border-line bg-[#fbfafd] px-[14px] py-[13px] text-left align-middle text-[11px] font-semibold uppercase tracking-[0.04em] text-muted dark:border-line dark:bg-[#121a2b]"
             >
-              Priority
-            </th>
-            <th
-              scope="col"
-              className="whitespace-nowrap border-b border-line bg-[#fbfafd] px-[14px] py-[13px] text-left align-middle text-[11px] font-semibold uppercase tracking-[0.04em] text-muted dark:border-line dark:bg-[#121a2b]"
-            >
               Status
             </th>
             <th
@@ -72,10 +69,10 @@ export function TicketTable({ tickets }: TicketTableProps) {
           </tr>
         </thead>
         <tbody>
-          {tickets.map((ticket) => (
+          {tickets.map((ticket, index) => (
             <tr
               key={ticket.id}
-              className="group cursor-pointer focus:outline-none last:[&>td]:border-b-0 hover:[&>td]:bg-[rgba(244,241,255,0.72)] focus-visible:[&>td]:bg-[rgba(244,241,255,0.9)] focus-visible:[&>td:first-child]:shadow-[inset_3px_0_0_#6d4bf0] dark:hover:[&>td]:bg-[rgba(109,75,240,0.12)] dark:focus-visible:[&>td]:bg-[rgba(109,75,240,0.12)]"
+              className="group cursor-pointer outline-none ring-0 last:[&>td]:border-b-0 hover:[&>td]:bg-[rgba(244,241,255,0.72)] focus-visible:outline-none focus-visible:ring-0 focus-visible:[&>td]:bg-[rgba(244,241,255,0.72)] dark:hover:[&>td]:bg-[rgba(109,75,240,0.12)] dark:focus-visible:[&>td]:bg-[rgba(109,75,240,0.12)]"
               tabIndex={0}
               role="link"
               aria-label={`Open ticket ${ticket.id}: ${ticket.subject}`}
@@ -88,7 +85,7 @@ export function TicketTable({ tickets }: TicketTableProps) {
               }}
             >
               <td className="border-b border-line px-[14px] py-[13px] text-left align-middle text-muted">
-                <TicketId id={ticket.id} />
+                <TicketId id={ticket.id} hasNewMessage={index < 2} />
               </td>
               <td className="border-b border-line px-[14px] py-[13px] text-left align-middle text-muted">
                 <span className="line-clamp-1 max-w-[38ch] text-[13.5px] font-medium leading-[1.4] tracking-[-0.01em] text-body">
@@ -99,10 +96,7 @@ export function TicketTable({ tickets }: TicketTableProps) {
                 <TicketBadge kind="category" value={ticket.category} />
               </td>
               <td className="border-b border-line px-[14px] py-[13px] text-left align-middle text-muted">
-                <TicketBadge kind="priority" value={ticket.priority} />
-              </td>
-              <td className="border-b border-line px-[14px] py-[13px] text-left align-middle text-muted">
-                <TicketBadge kind="status" value={ticket.status} />
+                <TicketBadge kind="status" value={displayTicketStatus(ticket.status)} />
               </td>
               <td className="border-b border-line px-[14px] py-[13px] text-left align-middle text-muted">
                 <span className="whitespace-nowrap text-[12.5px] tabular-nums text-muted">

@@ -200,7 +200,7 @@ export function Footer() {
         </div>
 
         <div className="flex items-center justify-between gap-x-6 gap-y-4 py-[22px] pb-7 text-[12.5px] text-muted max-560:flex-col max-560:gap-[14px] max-560:text-center">
-          <span>© {new Date().getFullYear()} Flokana Ltd. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Coderz Ltd. All rights reserved.</span>
 
           <nav
             className="flex flex-wrap items-center justify-center gap-y-2 gap-x-[18px] max-560:justify-center"

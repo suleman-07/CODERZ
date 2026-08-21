@@ -41,7 +41,7 @@ export const TICKET_PRIORITIES = Object.entries(PRIORITY_LABELS) as [
 
 export const EMPTY_TICKET_DRAFT: CreateTicketDraft = {
   subject: '',
-  category: 'technical',
+  category: '',
   description: '',
 }
 
@@ -83,7 +83,7 @@ export const DEFAULT_TICKETS: SupportTicket[] = [
       {
         id: 'msg-1044-2',
         author: 'support',
-        authorName: 'Flokana Support',
+        authorName: 'Coderz Support',
         body: 'Thanks for the report — we can see a usage spike on Aug 12. We are reconciling the credit ledger and will follow up once the adjustment is confirmed.',
         createdAt: '2026-08-15T11:05:00.000Z',
       },
@@ -102,14 +102,14 @@ export const DEFAULT_TICKETS: SupportTicket[] = [
         id: 'msg-1039-1',
         author: 'user',
         authorName: 'Imran Ashiq',
-        body: 'Please move this workspace from you@flokana.dev to a company email. I can verify ownership from the current inbox.',
+        body: 'Please move this workspace from you@Coderz.dev to a company email. I can verify ownership from the current inbox.',
         createdAt: '2026-08-08T08:22:00.000Z',
       },
       {
         id: 'msg-1039-2',
         author: 'support',
-        authorName: 'Flokana Support',
-        body: 'We can help with that. Reply with the new email address and confirm you still have access to you@flokana.dev so we can send a verification link.',
+        authorName: 'Coderz Support',
+        body: 'We can help with that. Reply with the new email address and confirm you still have access to you@Coderz.dev so we can send a verification link.',
         createdAt: '2026-08-10T16:18:00.000Z',
       },
     ],
@@ -133,7 +133,7 @@ export const DEFAULT_TICKETS: SupportTicket[] = [
       {
         id: 'msg-1027-2',
         author: 'support',
-        authorName: 'Flokana Support',
+        authorName: 'Coderz Support',
         body: 'Great suggestion. GitHub export is on the near-term roadmap. We will notify you when the beta opens for Pro workspaces.',
         createdAt: '2026-07-29T13:44:00.000Z',
       },
@@ -158,7 +158,7 @@ export const DEFAULT_TICKETS: SupportTicket[] = [
       {
         id: 'msg-1012-2',
         author: 'support',
-        authorName: 'Flokana Support',
+        authorName: 'Coderz Support',
         body: 'This was a domain allow-list bug. Personal inboxes are accepted again, and the failed invite can be resent from Team.',
         createdAt: '2026-06-05T09:30:00.000Z',
       },

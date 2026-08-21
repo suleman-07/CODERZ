@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { nextTicketId } from '@/features/support/lib/format'
+import { nextTicketId, isTicketClosed } from '@/features/support/lib/format'
 import { loadTickets, saveTickets } from '@/features/support/lib/storage'
 import {
   SUPPORT_CHANGED_EVENT,
@@ -97,10 +97,16 @@ export function useSupport() {
 
   const createTicket = useCallback(
     (draft: CreateTicketDraft, authorName: string) => {
+      if (!draft.category) {
+        throw new Error('Choose a category before submitting.')
+      }
+
       const now = new Date().toISOString()
+      const subject = draft.subject.trim()
+      const description = draft.description.trim()
       const ticket: SupportTicket = {
         id: nextTicketId(tickets),
-        subject: draft.subject.trim(),
+        subject,
         category: draft.category,
         priority: 'medium',
         status: 'open',
@@ -111,7 +117,7 @@ export function useSupport() {
             id: `msg-${Date.now().toString(36)}`,
             author: 'user',
             authorName,
-            body: draft.description.trim(),
+            body: description || subject,
             createdAt: now,
             ...(draft.imageDataUrl
               ? {
@@ -129,29 +135,60 @@ export function useSupport() {
     [persist, tickets],
   )
 
+  const markViewed = useCallback(
+    (ticketId: string) => {
+      const current = tickets.find((ticket) => ticket.id === ticketId)
+      if (!current) return
+      const last = current.messages[current.messages.length - 1]
+      if (!last) return
+      if (current.lastViewedAt && current.lastViewedAt >= last.createdAt) return
+
+      const now = new Date().toISOString()
+      persist(
+        tickets.map((ticket) =>
+          ticket.id === ticketId ? { ...ticket, lastViewedAt: now } : ticket,
+        ),
+      )
+    },
+    [persist, tickets],
+  )
+
+  const closeTicket = useCallback(
+    (ticketId: string, resolution: 'resolved' | 'closed' = 'closed') => {
+      const now = new Date().toISOString()
+      persist(
+        tickets.map((ticket) =>
+          ticket.id === ticketId && !isTicketClosed(ticket.status)
+            ? { ...ticket, status: resolution, updatedAt: now }
+            : ticket,
+        ),
+      )
+    },
+    [persist, tickets],
+  )
+
   const addReply = useCallback(
     (ticketId: string, body: string, authorName: string) => {
       const now = new Date().toISOString()
       persist(
-        tickets.map((ticket) =>
-          ticket.id === ticketId
-            ? {
-                ...ticket,
-                status: ticket.status === 'waiting' ? 'open' : ticket.status,
-                updatedAt: now,
-                messages: [
-                  ...ticket.messages,
-                  {
-                    id: `msg-${Date.now().toString(36)}`,
-                    author: 'user',
-                    authorName,
-                    body: body.trim(),
-                    createdAt: now,
-                  },
-                ],
-              }
-            : ticket,
-        ),
+        tickets.map((ticket) => {
+          if (ticket.id !== ticketId || isTicketClosed(ticket.status)) return ticket
+          return {
+            ...ticket,
+            status: ticket.status === 'waiting' ? 'open' : ticket.status,
+            updatedAt: now,
+            messages: [
+              ...ticket.messages,
+              {
+                id: `msg-${Date.now().toString(36)}`,
+                author: 'user' as const,
+                authorName,
+                body: body.trim(),
+                createdAt: now,
+              },
+            ],
+          }
+        }),
       )
     },
     [persist, tickets],
@@ -164,5 +201,7 @@ export function useSupport() {
     reload,
     createTicket,
     addReply,
+    markViewed,
+    closeTicket,
   }
 }

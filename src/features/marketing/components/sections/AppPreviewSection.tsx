@@ -36,7 +36,7 @@ export function AppPreviewSection() {
             <span className="grid size-[18px] place-items-center rounded-[5px] bg-brand text-[10px] font-bold text-white">
               ⁂
             </span>
-            FLOKANA
+            Coderz
           </div>
           {SIDEBAR_ITEMS.map((item) => (
             <div
@@ -146,7 +146,7 @@ export function AppPreviewSection() {
         <div className="absolute bottom-[-26px] left-4 z-[4] flex items-center gap-0 max-960:bottom-[-20px] max-960:left-3 max-960:origin-bottom-left max-960:scale-[0.85] max-560:hidden">
           <span className="size-[88px] shrink-0 rounded-full border-4 border-white bg-[radial-gradient(circle_at_35%_30%,#c9a886,#7d5a44_70%)] shadow-[0_8px_24px_rgba(16,24,40,0.18)]" />
           <span className="-ml-[14px] rounded-full bg-[rgba(16,24,40,0.85)] px-[14px] py-2 text-[11.5px] text-white">
-            Introducing Flokana, Next-Gen Automation
+            Introducing Coderz, Next-Gen Automation
           </span>
         </div>
       </div>

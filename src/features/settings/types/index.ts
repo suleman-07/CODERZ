@@ -63,5 +63,5 @@ export interface AppSettings {
   invoices: InvoiceInfo[]
 }
 
-export const SETTINGS_STORAGE_KEY = 'flokana.settings'
-export const SETTINGS_CHANGED_EVENT = 'flokana:settings-changed'
+export const SETTINGS_STORAGE_KEY = 'Coderz.settings'
+export const SETTINGS_CHANGED_EVENT = 'Coderz:settings-changed'

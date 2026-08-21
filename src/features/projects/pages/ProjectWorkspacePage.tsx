@@ -70,8 +70,8 @@ export function ProjectWorkspacePage() {
   const state = (location.state as LocationState | null) ?? null
 
   const project = MOCK_PROJECTS.find((item) => item.id === projectId)
-  const projectName = project?.name ?? state?.templateName ?? 'New Flokana app'
-  const previewHost = `${projectName.toLowerCase().replace(/\s+/g, '-')}.flokana.app`
+  const projectName = project?.name ?? state?.templateName ?? 'New Coderz app'
+  const previewHost = `${projectName.toLowerCase().replace(/\s+/g, '-')}.Coderz.app`
   const publishUrl = `https://${previewHost}`
   const shareUrl = `${typeof window !== 'undefined' ? window.location.origin : ''}/app/projects/${projectId || 'new'}`
 
@@ -383,7 +383,7 @@ export function ProjectWorkspacePage() {
                     >
                       {isAssistant ? (
                         <div className="mb-[5px] flex items-baseline gap-2">
-                          <strong className="text-[13px] font-bold text-[#101828]">Flokana</strong>
+                          <strong className="text-[13px] font-bold text-[#101828]">Coderz</strong>
                           <span className="text-11 text-[#98a2b3]">{message.timestamp}</span>
                         </div>
                       ) : null}
@@ -486,7 +486,7 @@ export function ProjectWorkspacePage() {
                   placeholder={
                     chatMode === 'plan'
                       ? 'Describe the plan, screens, or data model…'
-                      : 'Ask Flokana to change the UI, data, or flow…'
+                      : 'Ask Coderz to change the UI, data, or flow…'
                   }
                   rows={2}
                   className="min-h-[52px] w-full resize-none border-0 bg-transparent text-sm leading-[1.5] text-[#101828] outline-none placeholder:text-[#98a2b3]"

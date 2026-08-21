@@ -6,7 +6,7 @@ export const USE_CASES: UseCase[] = [
     company: 'Cloudspire',
     logoColor: '#B692F6',
     industry: 'SaaS',
-    title: 'How Cloudspire increased onboarding by 30% with Coderz',
+    title: 'How Cloudspire increased onboarding by 30% with Flokana',
     description:
       'Cloudspire replaced manual onboarding handoffs with automated welcome flows, CRM sync, and account provisioning across sales and customer success.',
     highlights: [
@@ -22,7 +22,7 @@ export const USE_CASES: UseCase[] = [
     company: 'Meridian',
     logoColor: '#6D4BF0',
     industry: 'Operations',
-    title: 'How Meridian automates business models with Coderz',
+    title: 'How Meridian automates business models with Flokana',
     description:
       'Meridian unified billing, support tickets, and weekly reporting into one orchestration layer that runs 24/7—without adding engineering headcount.',
     highlights: [
@@ -39,7 +39,7 @@ export const USE_CASES: UseCase[] = [
     company: 'Cartlane',
     logoColor: '#2ED3B7',
     industry: 'E-commerce',
-    title: 'How Cartlane boosted conversion by 65% with Coderz',
+    title: 'How Cartlane boosted conversion by 65% with Flokana',
     description:
       'Cartlane deployed personalized follow-ups, lead scoring, and checkout recovery workflows that turned more visitors into paying customers.',
     highlights: [

@@ -60,7 +60,7 @@ export const FEATURES_MEGA_MENU: MegaMenuConfig = {
   ],
   promo: {
     eyebrow: 'Platform',
-    title: 'See Coderz build an app live',
+    title: 'See Flokana build an app live',
     description:
       'Watch a full-stack product take shape from a chat — UI, backend, and preview.',
     ctaLabel: 'Watch the platform',

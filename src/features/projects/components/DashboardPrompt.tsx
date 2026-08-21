@@ -27,37 +27,24 @@ export function DashboardPrompt() {
   }
 
   return (
-    <section>
-      <div className="mb-[22px] text-center">
-        <p className="mb-2.5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand">
+    <section className="dash-prompt">
+      <div className="dash-prompt__intro">
+        <p className="dash-prompt__eyebrow">
           <Sparkles size={14} aria-hidden="true" />
           {greeting}, Imran
         </p>
-        <h1 className="text-[clamp(28px,4vw,40px)] leading-[1.15] tracking-[-0.03em]">
-          What do you want to build?
-        </h1>
-        <p className="mt-2.5 text-[15px] text-body">
-          Describe an app in plain English — Coderz generates the UI, backend, and live preview.
+        <h1>What do you want to build?</h1>
+        <p className="dash-prompt__sub">
+          Describe an app in plain English — Flokana generates the UI, backend, and live preview.
         </p>
       </div>
 
-      <form
-        className="rounded-[22px] border border-line bg-white p-[14px] shadow-[0_1px_2px_rgba(16,24,40,0.04),0_18px_40px_rgba(16,24,40,0.06)]"
-        onSubmit={handleSubmit}
-      >
-        <div className="mb-2 flex gap-1.5">
-          <button
-            type="button"
-            className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-[10px] border border-line bg-white text-muted"
-            title="Attach files"
-          >
+      <form className="dash-prompt__box" onSubmit={handleSubmit}>
+        <div className="dash-prompt__toolbar">
+          <button type="button" className="dash-prompt__icon-btn" title="Attach files">
             <Plus size={16} aria-hidden="true" />
           </button>
-          <button
-            type="button"
-            className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-[10px] border border-line bg-white text-muted"
-            title="Attach"
-          >
+          <button type="button" className="dash-prompt__icon-btn" title="Attach">
             <Paperclip size={16} aria-hidden="true" />
           </button>
         </div>
@@ -67,48 +54,33 @@ export function DashboardPrompt() {
           onChange={(event) => setPrompt(event.target.value)}
           placeholder="e.g. A habit tracker with streaks, calendar heatmap, and dark mode…"
           rows={3}
-          className="min-h-[84px] w-full resize-none border-0 bg-transparent text-[15px] leading-[1.5] text-ink outline-none placeholder:text-faint"
         />
 
-        <div className="mt-2 flex items-center justify-between gap-3">
-          <div
-            className="inline-flex rounded-full border border-line bg-soft p-[3px]"
-            role="group"
-            aria-label="Build mode"
-          >
+        <div className="dash-prompt__footer">
+          <div className="dash-prompt__modes" role="group" aria-label="Build mode">
             <button
               type="button"
-              className={cn(
-                'rounded-full border-0 bg-transparent px-3 py-1.5 text-12.5 font-semibold text-muted',
-                mode === 'build' && 'bg-white text-ink shadow-[0_1px_2px_rgba(16,24,40,0.08)]',
-              )}
+              className={cn('dash-prompt__mode', mode === 'build' && 'is-active')}
               onClick={() => setMode('build')}
             >
               Build
             </button>
             <button
               type="button"
-              className={cn(
-                'rounded-full border-0 bg-transparent px-3 py-1.5 text-12.5 font-semibold text-muted',
-                mode === 'plan' && 'bg-white text-ink shadow-[0_1px_2px_rgba(16,24,40,0.08)]',
-              )}
+              className={cn('dash-prompt__mode', mode === 'plan' && 'is-active')}
               onClick={() => setMode('plan')}
             >
               Plan
             </button>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-[10px] border border-line bg-white text-muted"
-              title="Voice input"
-            >
+          <div className="dash-prompt__actions">
+            <button type="button" className="dash-prompt__icon-btn" title="Voice input">
               <Mic size={16} aria-hidden="true" />
             </button>
             <button
               type="submit"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border-0 bg-brand-grad text-white"
+              className="dash-prompt__send"
               aria-label="Start building"
             >
               <ArrowUp size={18} aria-hidden="true" />
@@ -117,12 +89,11 @@ export function DashboardPrompt() {
         </div>
       </form>
 
-      <div className="mt-4 flex flex-wrap justify-center gap-2">
+      <div className="dash-prompt__suggestions">
         {PROMPT_SUGGESTIONS.map((suggestion) => (
           <button
             key={suggestion}
             type="button"
-            className="rounded-full border border-line bg-[rgba(255,255,255,0.8)] px-3 py-2 text-12.5 text-body hover:border-[rgba(109,75,240,0.35)] hover:bg-white hover:text-brand-dark"
             onClick={() => setPrompt(suggestion)}
           >
             {suggestion}

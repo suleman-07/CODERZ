@@ -1,13 +1,13 @@
 export function AuthSocialButtons({ onContinue }: { onContinue: () => void }) {
   return (
-    <div className="mt-7">
-      <button
-        type="button"
-        className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border border-line bg-white py-[11px] font-[inherit] text-[13.5px] font-semibold text-ink transition-[border-color] duration-200 hover:border-[#cbd5e1]"
-        onClick={onContinue}
-      >
+    <div className="auth-social">
+      <button type="button" className="auth-social-btn" onClick={onContinue}>
         <GoogleIcon />
-        Continue with Google
+        Google
+      </button>
+      <button type="button" className="auth-social-btn" onClick={onContinue}>
+        <MicrosoftIcon />
+        SSO
       </button>
     </div>
   )
@@ -15,13 +15,7 @@ export function AuthSocialButtons({ onContinue }: { onContinue: () => void }) {
 
 function GoogleIcon() {
   return (
-    <svg
-      className="block size-[18px] min-h-[18px] min-w-[18px] max-h-[18px] max-w-[18px] shrink-0"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      aria-hidden
-    >
+    <svg className="auth-social-btn__icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden>
       <path
         fill="#4285F4"
         d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -38,6 +32,17 @@ function GoogleIcon() {
         fill="#EA4335"
         d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
       />
+    </svg>
+  )
+}
+
+function MicrosoftIcon() {
+  return (
+    <svg className="auth-social-btn__icon" width="18" height="18" viewBox="0 0 23 23" aria-hidden>
+      <path fill="#F25022" d="M1 1h10v10H1z" />
+      <path fill="#00A4EF" d="M12 1h10v10H12z" />
+      <path fill="#7FBA00" d="M1 12h10v10H1z" />
+      <path fill="#FFB900" d="M12 12h10v10H12z" />
     </svg>
   )
 }

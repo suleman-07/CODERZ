@@ -18,7 +18,7 @@ export function useConnectors() {
     }
 
     const onStorage = (event: StorageEvent) => {
-      if (event.key === 'Coderz.connectors') setConnectedIds(loadConnectedIds())
+      if (event.key === 'flokana.connectors') setConnectedIds(loadConnectedIds())
     }
 
     window.addEventListener(CONNECTORS_CHANGED_EVENT, onChange)

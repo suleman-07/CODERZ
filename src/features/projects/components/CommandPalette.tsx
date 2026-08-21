@@ -10,6 +10,7 @@ import {
   Users,
 } from 'lucide-react'
 import { MOCK_PROJECTS } from '@/features/projects/constants/projects'
+import { cn } from '@/shared/lib/cn'
 
 interface CommandPaletteProps {
   open: boolean
@@ -74,33 +75,22 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   if (!open) return null
 
   return (
-    <div
-      className="fixed inset-0 z-[80] grid place-items-start justify-center pt-[12vh]"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Search"
-    >
-      <button
-        type="button"
-        className="absolute inset-0 border-0 bg-[rgba(16,24,40,0.35)] backdrop-blur-[2px]"
-        onClick={onClose}
-        aria-label="Close search"
-      />
-      <div className="relative w-[min(640px,calc(100vw-32px))] overflow-hidden rounded-[18px] border border-line bg-white shadow-[0_24px_60px_rgba(16,24,40,0.18)]">
-        <div className="flex items-center gap-2.5 border-b border-line px-4 py-[14px] text-muted">
+    <div className="cmdk" role="dialog" aria-modal="true" aria-label="Search">
+      <button type="button" className="cmdk__backdrop" onClick={onClose} aria-label="Close search" />
+      <div className="cmdk__panel">
+        <div className="cmdk__input-row">
           <Search size={18} aria-hidden="true" />
           <input
             autoFocus
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search projects, templates, settings…"
-            className="flex-1 border-0 text-[15px] text-ink outline-none"
           />
-          <kbd className="rounded-md border border-line px-1.5 py-0.5 text-11 text-faint">esc</kbd>
+          <kbd>esc</kbd>
         </div>
-        <ul className="max-h-[360px] list-none overflow-auto p-2">
+        <ul className="cmdk__list">
           {results.length === 0 ? (
-            <li className="px-3 py-6 text-center text-[12px] text-muted">No matches</li>
+            <li className="cmdk__empty">No matches</li>
           ) : (
             results.map((item) => {
               const Icon = item.icon
@@ -108,16 +98,16 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                 <li key={item.id}>
                   <button
                     type="button"
-                    className="flex w-full items-center gap-3 rounded-xl border-0 bg-transparent p-3 text-left text-ink hover:bg-lavender"
+                    className={cn('cmdk__item')}
                     onClick={() => {
                       navigate(item.to)
                       onClose()
                     }}
                   >
                     <Icon size={16} aria-hidden="true" />
-                    <span className="grid gap-0.5">
-                      <strong className="text-13.5 font-semibold">{item.label}</strong>
-                      <small className="text-[12px] text-muted">{item.hint}</small>
+                    <span>
+                      <strong>{item.label}</strong>
+                      <small>{item.hint}</small>
                     </span>
                   </button>
                 </li>

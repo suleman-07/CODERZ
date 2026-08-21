@@ -23,8 +23,8 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: 'Compare',
     links: [
       { label: 'Vs ChatGPT', href: '/compare/vs-chatgpt' },
-      { label: 'Vs Manus', href: '/compare/vs-manus' },
       { label: 'Vs Lovable', href: '/compare/vs-lovable' },
+      { label: 'Vs Manus', href: '/compare/vs-manus' },
     ],
   },
   {

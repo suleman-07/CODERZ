@@ -23,6 +23,7 @@ export const VS_CHATGPT_HERO = {
     'ChatGPT helps you write and reason about code. Coderz turns a product idea into a full-stack app — with database, APIs, auth, preview, and deployment in one workspace.',
   ctaLabel: 'Get started',
   ctaHref: SIGNUP_HREF,
+  competitorId: 'chatgpt' as const,
 }
 
 export const VS_CHATGPT_VALUE = {

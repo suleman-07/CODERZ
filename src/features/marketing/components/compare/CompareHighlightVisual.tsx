@@ -192,7 +192,36 @@ function PreviewVisual() {
         </div>
         <div className="rounded-[10px] bg-soft p-4">
           <div className="h-3 w-1/3 rounded-full bg-[#d0d5dd]" />
-          <div className="mt-3 h-20 rounded-[10px] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]" />
+          <div className="mt-3 overflow-hidden rounded-[10px] bg-[#0f172a] px-3 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+            <pre className="font-mono text-[10px] leading-[1.55] text-[#e2e8f0]">
+              <code>
+                <span className="text-[#94a3b8]">// Generated full-stack route</span>
+                {'\n'}
+                <span className="text-[#c084fc]">export async function</span>
+                <span className="text-white"> GET</span>
+                <span className="text-[#67e8f9]">()</span>
+                <span className="text-white"> {'{'}</span>
+                {'\n'}
+                <span className="text-white">{'  '}</span>
+                <span className="text-[#c084fc]">const</span>
+                <span className="text-white"> projects </span>
+                <span className="text-[#c084fc]">= await</span>
+                <span className="text-[#67e8f9]"> db</span>
+                <span className="text-white">.projects.</span>
+                <span className="text-[#f9a8d4]">findMany</span>
+                <span className="text-white">()</span>
+                {'\n'}
+                <span className="text-white">{'  '}</span>
+                <span className="text-[#c084fc]">return</span>
+                <span className="text-[#67e8f9]"> Response</span>
+                <span className="text-white">.</span>
+                <span className="text-[#f9a8d4]">json</span>
+                <span className="text-white">(projects)</span>
+                {'\n'}
+                <span className="text-white">{'}'}</span>
+              </code>
+            </pre>
+          </div>
           <div className="mt-3 flex gap-2">
             <div className="h-8 flex-1 rounded-full bg-brand-grad" />
             <div className="h-8 flex-1 rounded-full border border-line bg-white" />

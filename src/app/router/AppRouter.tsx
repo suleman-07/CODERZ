@@ -47,12 +47,12 @@ const router = createBrowserRouter([
         element: <VsChatgptPage />,
       },
       {
-        path: 'compare/vs-manus',
-        element: <VsManusPage />,
-      },
-      {
         path: 'compare/vs-lovable',
         element: <VsLovablePage />,
+      },
+      {
+        path: 'compare/vs-manus',
+        element: <VsManusPage />,
       },
     ],
   },

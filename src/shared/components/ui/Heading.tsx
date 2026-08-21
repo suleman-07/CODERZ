@@ -12,9 +12,9 @@ interface HeadingProps {
 }
 
 const sizeClasses: Record<HeadingSize, string> = {
-  hero: 'text-[clamp(34px,5vw,54px)] font-semibold leading-[1.15] tracking-[-0.02em] max-640:text-[clamp(30px,8vw,40px)]',
+  hero: 'text-[clamp(34px,5vw,54px)] font-semibold leading-[1.15] tracking-[-0.02em]',
   section:
-    'text-[clamp(26px,3.4vw,36px)] font-semibold tracking-[-0.02em] leading-[1.25] max-640:text-[clamp(22px,5.5vw,28px)]',
+    'text-[clamp(26px,3.4vw,36px)] font-semibold tracking-[-0.02em] leading-[1.25]',
   card: 'text-[15.5px] font-semibold leading-[1.45]',
 }
 

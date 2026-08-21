@@ -16,13 +16,7 @@ function mergeSettings(raw: unknown): AppSettings {
     profile: { ...DEFAULT_SETTINGS.profile, ...value.profile },
     preferences: { ...DEFAULT_SETTINGS.preferences, ...value.preferences },
     notifications: { ...DEFAULT_SETTINGS.notifications, ...value.notifications },
-    appearance: {
-      density:
-        value.appearance?.density === 'compact' ||
-        value.appearance?.density === 'comfortable'
-          ? value.appearance.density
-          : DEFAULT_SETTINGS.appearance.density,
-    },
+    appearance: { ...DEFAULT_SETTINGS.appearance, ...value.appearance },
     billing: { ...DEFAULT_SETTINGS.billing, ...value.billing },
     security: {
       ...DEFAULT_SETTINGS.security,
@@ -51,7 +45,11 @@ export function saveSettings(settings: AppSettings) {
 
 export function applyAppearance(appearance: AppearanceSettings) {
   const root = document.documentElement
-  delete root.dataset.theme
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+  const theme =
+    appearance.theme === 'system' ? (prefersDark ? 'dark' : 'light') : appearance.theme
+
+  root.dataset.theme = theme
   root.dataset.density = appearance.density
 }
 

@@ -20,11 +20,13 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    title: 'Compare',
+    title: 'Solutions',
     links: [
-      { label: 'Vs ChatGPT', href: '/compare/vs-chatgpt' },
-      { label: 'Vs Lovable', href: '/compare/vs-lovable' },
-      { label: 'Vs Manus', href: '/compare/vs-manus' },
+      { label: 'Startups', href: '#solutions' },
+      { label: 'Product teams', href: '#solutions' },
+      { label: 'Agencies', href: '#solutions' },
+      { label: 'Internal tools', href: '#solutions' },
+      { label: 'Enterprise', href: '#' },
     ],
   },
   {
@@ -41,7 +43,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: 'Company',
     links: [
-      { label: 'About Coderz', href: '#' },
+      { label: 'About Flokana', href: '#' },
       { label: 'Careers', href: '#', badge: 'Hiring' },
       { label: 'Press', href: '#' },
       { label: 'Partners', href: '#' },
@@ -86,7 +88,7 @@ export const FOOTER_COMPLIANCE: FooterComplianceBadge[] = [
 ]
 
 export const FOOTER_NEWSLETTER = {
-  title: 'Ship faster with Coderz',
+  title: 'Ship faster with Flokana',
   description:
     'Product updates, launch templates, and AI builder tips — once a month, no spam.',
   placeholder: 'Work email',

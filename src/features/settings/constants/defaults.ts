@@ -3,9 +3,9 @@ import type { AppSettings } from '@/features/settings/types'
 export const DEFAULT_SETTINGS: AppSettings = {
   profile: {
     name: 'Imran Ashiq',
-    email: 'you@coderz.dev',
+    email: 'you@flokana.dev',
     username: 'imran',
-    bio: 'Building products with Coderz.',
+    bio: 'Building products with Flokana.',
     avatarDataUrl: null,
   },
   preferences: {
@@ -21,6 +21,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
     marketing: false,
   },
   appearance: {
+    theme: 'light',
     density: 'comfortable',
   },
   billing: {

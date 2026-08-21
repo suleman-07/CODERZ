@@ -24,7 +24,7 @@ export function useSettings() {
     }
 
     const onStorage = (event: StorageEvent) => {
-      if (event.key === 'Coderz.settings') setSettings(loadSettings())
+      if (event.key === 'flokana.settings') setSettings(loadSettings())
     }
 
     window.addEventListener(SETTINGS_CHANGED_EVENT, onChange)

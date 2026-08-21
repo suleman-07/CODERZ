@@ -4,7 +4,7 @@ export const PRICING_HERO = {
   eyebrow: 'Pricing',
   title: 'Simple plans that scale with you',
   subtitle:
-    'Start free, upgrade when you need more credits and private projects. No credit card required to try Coderz.',
+    'Start free, upgrade when you need more credits and private projects. No credit card required to try Flokana.',
 } as const
 
 export const PRICING_PLANS: PricingPlan[] = [
@@ -23,7 +23,7 @@ export const PRICING_PLANS: PricingPlan[] = [
       'Public projects',
       'Community templates',
       'Email support',
-      'Deploy to Coderz hosting',
+      'Deploy to Flokana hosting',
     ],
   },
   {

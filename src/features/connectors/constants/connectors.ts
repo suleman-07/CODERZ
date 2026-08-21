@@ -61,7 +61,7 @@ export const MOCK_CONNECTORS: Connector[] = [
   {
     id: 'airtable',
     name: 'Airtable',
-    description: 'Sync structured records into your Coderz apps.',
+    description: 'Sync structured records into your Flokana apps.',
     category: 'data',
     accent: '#18BFFF',
     mark: 'At',

@@ -22,31 +22,6 @@ import {
 } from '@/features/settings/constants/sections'
 import { useSettings } from '@/features/settings/hooks/useSettings'
 import { applyAppearance, readAvatarFile } from '@/features/settings/lib/storage'
-import {
-  pageEyebrow,
-  pageHeader,
-  pageLead,
-  pageTitle,
-  settingsBannerError,
-  settingsBannerSuccess,
-  settingsBtnDanger,
-  settingsBtnGhost,
-  settingsBtnPrimary,
-  settingsCard,
-  settingsField,
-  settingsInput,
-  settingsLayout,
-  settingsPage,
-  settingsPanel,
-  settingsPanelDesc,
-  settingsPanelIntro,
-  settingsPanelTitle,
-  settingsRow,
-  settingsSave,
-  settingsSelect,
-  settingsStack,
-  settingsTextarea,
-} from '@/features/settings/lib/tw'
 import type { AppSettings } from '@/features/settings/types'
 import { cn } from '@/shared/lib/cn'
 
@@ -295,7 +270,7 @@ export function SettingsPage() {
       setError('Type DELETE to confirm.')
       return
     }
-    localStorage.removeItem('Coderz.settings')
+    localStorage.removeItem('flokana.settings')
     setSettings(structuredClone(DEFAULT_SETTINGS))
     closeModal()
     window.location.href = '/'
@@ -308,19 +283,19 @@ export function SettingsPage() {
     section === 'appearance'
 
   return (
-    <div className={settingsPage}>
-      <header className={pageHeader}>
+    <div className="settings-page">
+      <header className="settings-page__header">
         <div>
-          <p className={pageEyebrow}>Account</p>
-          <h1 className={pageTitle}>Settings</h1>
-          <p className={pageLead}>
-            Manage your profile, workspace defaults, and billing for Coderz.
+          <p className="settings-page__eyebrow">Account</p>
+          <h1>Settings</h1>
+          <p className="settings-page__lead">
+            Manage your profile, workspace defaults, and billing for Flokana.
           </p>
         </div>
         {canSave && (
           <button
             type="button"
-            className={cn(settingsSave, saved && 'bg-[#12b76a] opacity-100')}
+            className={cn('settings-save', saved && 'is-saved')}
             onClick={handleSave}
             disabled={!dirty && !saved}
           >
@@ -338,18 +313,15 @@ export function SettingsPage() {
 
       {(error || notice) && (
         <div
-          className={error ? settingsBannerError : settingsBannerSuccess}
+          className={cn('settings-banner', error ? 'is-error' : 'is-success')}
           role="status"
         >
           {error || notice}
         </div>
       )}
 
-      <div className={settingsLayout}>
-        <nav
-          className="sticky top-5 grid gap-1 max-900:static max-900:grid-flow-col max-900:auto-cols-max max-900:overflow-x-auto max-900:pb-1"
-          aria-label="Settings sections"
-        >
+      <div className="settings-layout">
+        <nav className="settings-nav" aria-label="Settings sections">
           {SETTINGS_SECTIONS.map((item) => {
             const Icon = item.icon
             return (
@@ -357,9 +329,8 @@ export function SettingsPage() {
                 key={item.id}
                 type="button"
                 className={cn(
-                  'flex min-h-10 w-full cursor-pointer items-center gap-2.5 rounded-[11px] border-0 bg-transparent px-3 py-2 text-left text-[13.5px] font-medium text-body transition-[background,color] duration-150 hover:bg-lavender hover:text-brand-dark [&_svg]:shrink-0 [&_svg]:text-muted hover:[&_svg]:text-brand compact:min-h-[34px]',
-                  section === item.id &&
-                    'bg-lavender font-semibold text-brand-dark [&_svg]:text-brand',
+                  'settings-nav__item',
+                  section === item.id && 'is-active',
                 )}
                 onClick={() => setSection(item.id)}
               >
@@ -370,42 +341,33 @@ export function SettingsPage() {
           })}
         </nav>
 
-        <section className={settingsPanel} aria-labelledby="settings-panel-title">
-          <div className={settingsPanelIntro}>
-            <h2 id="settings-panel-title" className={settingsPanelTitle}>
-              {active.label}
-            </h2>
-            <p className={settingsPanelDesc}>{active.description}</p>
+        <section className="settings-panel" aria-labelledby="settings-panel-title">
+          <div className="settings-panel__intro">
+            <h2 id="settings-panel-title">{active.label}</h2>
+            <p>{active.description}</p>
           </div>
 
           {section === 'profile' && (
-            <div className={settingsStack}>
-              <div
-                className={`${settingsCard} flex items-center justify-between gap-4 max-900:flex-col max-900:items-start`}
-              >
-                <div className="flex items-center gap-3">
+            <div className="settings-stack">
+              <div className="settings-card settings-card--row">
+                <div className="settings-avatar-block">
                   {draft.profile.avatarDataUrl ? (
                     <img
-                      className="inline-flex size-[52px] shrink-0 rounded-[14px] object-cover p-0"
+                      className="settings-avatar settings-avatar--image"
                       src={draft.profile.avatarDataUrl}
                       alt=""
                     />
                   ) : (
-                    <span
-                      className="inline-flex size-[52px] shrink-0 items-center justify-center rounded-[14px] bg-[linear-gradient(145deg,#1f2a44,#0e1b3d)] text-sm font-bold text-white"
-                      aria-hidden="true"
-                    >
+                    <span className="settings-avatar" aria-hidden="true">
                       {initials || 'IA'}
                     </span>
                   )}
                   <div>
-                    <strong className="block text-[13.5px] text-ink">Profile photo</strong>
-                    <p className="text-[12.5px] leading-[1.45] text-muted">
-                      PNG or JPG up to 2MB.
-                    </p>
+                    <strong>Profile photo</strong>
+                    <p>PNG or JPG up to 2MB.</p>
                   </div>
                 </div>
-                <div className="inline-flex shrink-0 items-center gap-2">
+                <div className="settings-inline-actions">
                   <input
                     ref={fileRef}
                     type="file"
@@ -415,7 +377,7 @@ export function SettingsPage() {
                   />
                   <button
                     type="button"
-                    className={settingsBtnGhost}
+                    className="settings-btn settings-btn--ghost"
                     onClick={() => fileRef.current?.click()}
                   >
                     <Camera size={15} aria-hidden="true" />
@@ -424,7 +386,7 @@ export function SettingsPage() {
                   {draft.profile.avatarDataUrl && (
                     <button
                       type="button"
-                      className={settingsBtnGhost}
+                      className="settings-btn settings-btn--ghost"
                       onClick={() =>
                         setDraft((prev) => ({
                           ...prev,
@@ -438,11 +400,10 @@ export function SettingsPage() {
                 </div>
               </div>
 
-              <div className={settingsCard}>
-                <label className={settingsField}>
+              <div className="settings-card">
+                <label className="settings-field">
                   <span>Full name</span>
                   <input
-                    className={settingsInput}
                     value={draft.profile.name}
                     onChange={(event) =>
                       setDraft((prev) => ({
@@ -452,10 +413,9 @@ export function SettingsPage() {
                     }
                   />
                 </label>
-                <label className={settingsField}>
+                <label className="settings-field">
                   <span>Email</span>
                   <input
-                    className={settingsInput}
                     type="email"
                     value={draft.profile.email}
                     onChange={(event) =>
@@ -466,14 +426,11 @@ export function SettingsPage() {
                     }
                   />
                 </label>
-                <label className={settingsField}>
+                <label className="settings-field">
                   <span>Username</span>
-                  <div className="flex items-center overflow-hidden rounded-[11px] border border-line bg-white pl-3 transition-[border-color,box-shadow] duration-150 focus-within:border-[rgba(109,75,240,0.45)] focus-within:shadow-[0_0_0_3px_var(--lavender-glow)] dark:border-line dark:bg-[#121a2b] dark:text-ink">
-                    <em className="shrink-0 not-italic text-[13px] text-faint">
-                      Coderz.dev/
-                    </em>
+                  <div className="settings-input-affix">
+                    <em>flokana.dev/</em>
                     <input
-                      className="h-10 w-full border-0 bg-transparent py-0 pl-0.5 text-[13.5px] text-ink shadow-none focus:shadow-none focus:outline-none dark:text-ink"
                       value={draft.profile.username}
                       onChange={(event) =>
                         setDraft((prev) => ({
@@ -489,10 +446,9 @@ export function SettingsPage() {
                     />
                   </div>
                 </label>
-                <label className={settingsField}>
+                <label className="settings-field">
                   <span>Bio</span>
                   <textarea
-                    className={settingsTextarea}
                     rows={3}
                     value={draft.profile.bio}
                     onChange={(event) =>
@@ -508,12 +464,11 @@ export function SettingsPage() {
           )}
 
           {section === 'preferences' && (
-            <div className={settingsStack}>
-              <div className={settingsCard}>
-                <label className={settingsField}>
+            <div className="settings-stack">
+              <div className="settings-card">
+                <label className="settings-field">
                   <span>Default build mode</span>
                   <select
-                    className={settingsSelect}
                     value={draft.preferences.defaultMode}
                     onChange={(event) =>
                       setDraft((prev) => ({
@@ -530,10 +485,9 @@ export function SettingsPage() {
                     <option value="plan">Plan</option>
                   </select>
                 </label>
-                <label className={settingsField}>
+                <label className="settings-field">
                   <span>Language</span>
                   <select
-                    className={settingsSelect}
                     value={draft.preferences.language}
                     onChange={(event) =>
                       setDraft((prev) => ({
@@ -553,8 +507,8 @@ export function SettingsPage() {
                 </label>
               </div>
 
-              <div className={settingsCard}>
-                <div className={settingsRow}>
+              <div className="settings-card">
+                <div className="settings-row">
                   <div>
                     <strong>Auto-open preview</strong>
                     <p>Show live preview when a build finishes.</p>
@@ -570,7 +524,7 @@ export function SettingsPage() {
                     }
                   />
                 </div>
-                <div className={settingsRow}>
+                <div className="settings-row">
                   <div>
                     <strong>Resume latest project</strong>
                     <p>Open your most recent project when you sign in.</p>
@@ -591,16 +545,16 @@ export function SettingsPage() {
           )}
 
           {section === 'notifications' && (
-            <div className={settingsCard}>
+            <div className="settings-card">
               {(
                 [
                   ['buildComplete', 'Build complete', 'Get notified when a project finishes building.'],
-                  ['productUpdates', 'Product updates', 'New features and improvements from Coderz.'],
+                  ['productUpdates', 'Product updates', 'New features and improvements from Flokana.'],
                   ['weeklyDigest', 'Weekly digest', 'A summary of your projects and credit usage.'],
                   ['marketing', 'Tips & offers', 'Occasional product tips and partner offers.'],
                 ] as const
               ).map(([key, title, copy]) => (
-                <div key={key} className={settingsRow}>
+                <div key={key} className="settings-row">
                   <div>
                     <strong>{title}</strong>
                     <p>{copy}</p>
@@ -621,72 +575,102 @@ export function SettingsPage() {
           )}
 
           {section === 'appearance' && (
-            <div className={settingsCard}>
-              <p className="text-[12.5px] font-650 text-ink">Density</p>
-              <div className="grid grid-cols-2 gap-2.5 max-900:grid-cols-1">
-                {(
-                  [
-                    ['comfortable', 'Comfortable'],
-                    ['compact', 'Compact'],
-                  ] as const
-                ).map(([value, label]) => (
-                  <button
-                    key={value}
-                    type="button"
-                    className={cn(
-                      'flex min-h-12 cursor-pointer items-center rounded-brand border border-line bg-soft px-3 py-3 text-left text-[13px] font-semibold text-body transition-[border-color,background,color] duration-150 hover:border-[#ddd4ff] hover:bg-lavender hover:text-brand-dark dark:border-line dark:bg-[#121a2b] dark:text-ink',
-                      draft.appearance.density === value &&
-                        'border-[rgba(109,75,240,0.45)] bg-lavender text-brand-dark shadow-[0_0_0_3px_var(--lavender-glow)]',
-                    )}
-                    onClick={() =>
-                      setDraft((prev) => ({
-                        ...prev,
-                        appearance: { ...prev.appearance, density: value },
-                      }))
-                    }
-                  >
-                    {label}
-                  </button>
-                ))}
+            <div className="settings-stack">
+              <div className="settings-card">
+                <p className="settings-label">Theme</p>
+                <div className="settings-choice-grid">
+                  {(
+                    [
+                      ['light', 'Light'],
+                      ['system', 'System'],
+                      ['dark', 'Dark'],
+                    ] as const
+                  ).map(([value, label]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      className={cn(
+                        'settings-choice',
+                        draft.appearance.theme === value && 'is-active',
+                      )}
+                      onClick={() =>
+                        setDraft((prev) => ({
+                          ...prev,
+                          appearance: { ...prev.appearance, theme: value },
+                        }))
+                      }
+                    >
+                      <span
+                        className={`settings-choice__swatch settings-choice__swatch--${value}`}
+                      />
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="settings-card">
+                <p className="settings-label">Density</p>
+                <div className="settings-choice-grid settings-choice-grid--2">
+                  {(
+                    [
+                      ['comfortable', 'Comfortable'],
+                      ['compact', 'Compact'],
+                    ] as const
+                  ).map(([value, label]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      className={cn(
+                        'settings-choice',
+                        draft.appearance.density === value && 'is-active',
+                      )}
+                      onClick={() =>
+                        setDraft((prev) => ({
+                          ...prev,
+                          appearance: { ...prev.appearance, density: value },
+                        }))
+                      }
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           )}
 
           {section === 'billing' && (
-            <div className={settingsStack}>
-              <div className="rounded-[18px] border border-[#e7e0ff] bg-[radial-gradient(180px_90px_at_100%_0%,rgba(230,75,180,0.14),transparent_70%),linear-gradient(160deg,#f7f4ff,#fff)] p-[22px]">
-                <div className="mb-3 inline-flex h-7 items-center gap-1.5 rounded-full border border-[#e7e0ff] bg-white px-2.5 text-xs font-650 text-brand-dark">
+            <div className="settings-stack">
+              <div className="settings-plan">
+                <div className="settings-plan__badge">
                   <Sparkles size={14} aria-hidden="true" />
                   {settings.billing.plan === 'pro' ? 'Pro plan' : 'Free plan'}
                 </div>
-                <h3 className="text-[20px] tracking-[-0.02em] text-ink">
+                <h3>
                   {settings.billing.plan === 'pro'
                     ? 'You are on Pro'
                     : 'Upgrade for more credits'}
                 </h3>
-                <p className="mt-1.5 max-w-[46ch] text-[12.5px] leading-[1.45] text-muted">
+                <p>
                   {settings.billing.plan === 'pro'
                     ? 'Private projects, priority builds, and higher monthly credit limits are unlocked.'
                     : 'Unlock private projects, priority builds, custom domains, and higher monthly credit limits.'}
                 </p>
-                <div className="my-[18px] flex gap-6">
+                <div className="settings-plan__meta">
                   <div>
-                    <strong className="block text-[22px] tracking-[-0.03em] text-ink">
-                      {settings.billing.creditsLeft}
-                    </strong>
-                    <span className="text-xs text-muted">credits left</span>
+                    <strong>{settings.billing.creditsLeft}</strong>
+                    <span>credits left</span>
                   </div>
                   <div>
-                    <strong className="block text-[22px] tracking-[-0.03em] text-ink">
-                      {settings.billing.activeProjects}
-                    </strong>
-                    <span className="text-xs text-muted">active projects</span>
+                    <strong>{settings.billing.activeProjects}</strong>
+                    <span>active projects</span>
                   </div>
                 </div>
                 {settings.billing.plan === 'free' ? (
                   <button
                     type="button"
-                    className={settingsBtnPrimary}
+                    className="settings-btn settings-btn--primary"
                     onClick={() => {
                       setError('')
                       setModal('upgrade')
@@ -698,7 +682,7 @@ export function SettingsPage() {
                 ) : (
                   <button
                     type="button"
-                    className={settingsBtnGhost}
+                    className="settings-btn settings-btn--ghost"
                     onClick={() => {
                       persist({
                         ...settings,
@@ -716,8 +700,8 @@ export function SettingsPage() {
                 )}
               </div>
 
-              <div className={settingsCard}>
-                <div className={settingsRow}>
+              <div className="settings-card">
+                <div className="settings-row">
                   <div>
                     <strong>Payment method</strong>
                     <p>
@@ -728,7 +712,7 @@ export function SettingsPage() {
                   </div>
                   <button
                     type="button"
-                    className={settingsBtnGhost}
+                    className="settings-btn settings-btn--ghost"
                     onClick={() => {
                       setError('')
                       setModal('card')
@@ -738,8 +722,8 @@ export function SettingsPage() {
                   </button>
                 </div>
 
-                <div className="grid gap-2.5">
-                  <div className={settingsRow}>
+                <div className="settings-invoice-list">
+                  <div className="settings-row">
                     <div>
                       <strong>Invoices</strong>
                       <p>
@@ -750,17 +734,14 @@ export function SettingsPage() {
                     </div>
                   </div>
                   {settings.invoices.map((invoice) => (
-                    <div
-                      key={invoice.id}
-                      className="flex items-center justify-between gap-3 rounded-brand border border-line bg-soft p-3"
-                    >
+                    <div key={invoice.id} className="settings-invoice">
                       <div>
-                        <strong className="block text-[13px] text-ink">{invoice.id}</strong>
-                        <p className="mt-0.5 text-xs text-muted">
+                        <strong>{invoice.id}</strong>
+                        <p>
                           {formatPasswordDate(invoice.date)} · {invoice.status}
                         </p>
                       </div>
-                      <span className="text-[13px] font-bold text-ink">{invoice.amount}</span>
+                      <span>{invoice.amount}</span>
                     </div>
                   ))}
                 </div>
@@ -769,9 +750,9 @@ export function SettingsPage() {
           )}
 
           {section === 'security' && (
-            <div className={settingsStack}>
-              <div className={settingsCard}>
-                <div className={settingsRow}>
+            <div className="settings-stack">
+              <div className="settings-card">
+                <div className="settings-row">
                   <div>
                     <strong>Password</strong>
                     <p>
@@ -780,7 +761,7 @@ export function SettingsPage() {
                   </div>
                   <button
                     type="button"
-                    className={settingsBtnGhost}
+                    className="settings-btn settings-btn--ghost"
                     onClick={() => {
                       setError('')
                       setModal('password')
@@ -790,7 +771,7 @@ export function SettingsPage() {
                     Update
                   </button>
                 </div>
-                <div className={settingsRow}>
+                <div className="settings-row">
                   <div>
                     <strong>Two-factor authentication</strong>
                     <p>
@@ -801,7 +782,7 @@ export function SettingsPage() {
                   </div>
                   <button
                     type="button"
-                    className={settingsBtnGhost}
+                    className="settings-btn settings-btn--ghost"
                     onClick={() =>
                       settings.security.twoFactorEnabled
                         ? disableTwoFactor()
@@ -814,8 +795,8 @@ export function SettingsPage() {
                 </div>
               </div>
 
-              <div className={settingsCard}>
-                <div className={settingsRow}>
+              <div className="settings-card">
+                <div className="settings-row">
                   <div>
                     <strong>Active sessions</strong>
                     <p>
@@ -825,7 +806,7 @@ export function SettingsPage() {
                   </div>
                   <button
                     type="button"
-                    className={settingsBtnGhost}
+                    className="settings-btn settings-btn--ghost"
                     disabled={settings.security.sessions.length <= 1}
                     onClick={() => {
                       setError('')
@@ -836,25 +817,22 @@ export function SettingsPage() {
                     Sign out others
                   </button>
                 </div>
-                <div className="grid gap-2.5">
+                <div className="settings-session-list">
                   {settings.security.sessions.map((session) => (
-                    <div
-                      key={session.id}
-                      className="flex items-center justify-between gap-3 rounded-brand border border-line bg-soft p-3"
-                    >
+                    <div key={session.id} className="settings-session">
                       <div>
-                        <strong className="block text-[13px] text-ink">
+                        <strong>
                           {session.device}
                           {session.current ? ' · Current' : ''}
                         </strong>
-                        <p className="mt-0.5 text-xs text-muted">
+                        <p>
                           {session.location} · {session.lastActive}
                         </p>
                       </div>
                       {!session.current && (
                         <button
                           type="button"
-                          className={settingsBtnGhost}
+                          className="settings-btn settings-btn--ghost"
                           onClick={() => {
                             persist({
                               ...settings,
@@ -875,31 +853,25 @@ export function SettingsPage() {
                   ))}
                 </div>
               </div>
-            </div>
-          )}
 
-          {section === 'delete-account' && (
-            <div
-              className={`${settingsCard} border-[#fecdca] bg-[linear-gradient(180deg,#fff8f7,#fff)]`}
-            >
-              <div className={settingsRow}>
-                <div>
-                  <strong>Delete this account</strong>
-                  <p>
-                    This removes your profile, projects, and workspace data. This cannot be undone.
-                  </p>
+              <div className="settings-card settings-card--danger">
+                <div className="settings-row">
+                  <div>
+                    <strong>Delete account</strong>
+                    <p>Permanently remove your workspace and project data.</p>
+                  </div>
+                  <button
+                    type="button"
+                    className="settings-btn settings-btn--danger"
+                    onClick={() => {
+                      setError('')
+                      setModal('delete')
+                    }}
+                  >
+                    <Trash2 size={15} aria-hidden="true" />
+                    Delete
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  className={settingsBtnDanger}
-                  onClick={() => {
-                    setError('')
-                    setModal('delete')
-                  }}
-                >
-                  <Trash2 size={15} aria-hidden="true" />
-                  Delete
-                </button>
               </div>
             </div>
           )}
@@ -913,19 +885,18 @@ export function SettingsPage() {
           onClose={closeModal}
           footer={
             <>
-              <button type="button" className={settingsBtnGhost} onClick={closeModal}>
+              <button type="button" className="settings-btn settings-btn--ghost" onClick={closeModal}>
                 Cancel
               </button>
-              <button type="button" className={settingsBtnPrimary} onClick={updatePassword}>
+              <button type="button" className="settings-btn settings-btn--primary" onClick={updatePassword}>
                 Update password
               </button>
             </>
           }
         >
-          <label className={settingsField}>
+          <label className="settings-field">
             <span>Current password</span>
             <input
-              className={settingsInput}
               type="password"
               value={passwordForm.current}
               onChange={(event) =>
@@ -933,10 +904,9 @@ export function SettingsPage() {
               }
             />
           </label>
-          <label className={settingsField}>
+          <label className="settings-field">
             <span>New password</span>
             <input
-              className={settingsInput}
               type="password"
               value={passwordForm.next}
               onChange={(event) =>
@@ -944,10 +914,9 @@ export function SettingsPage() {
               }
             />
           </label>
-          <label className={settingsField}>
+          <label className="settings-field">
             <span>Confirm new password</span>
             <input
-              className={settingsInput}
               type="password"
               value={passwordForm.confirm}
               onChange={(event) =>
@@ -965,29 +934,27 @@ export function SettingsPage() {
           onClose={closeModal}
           footer={
             <>
-              <button type="button" className={settingsBtnGhost} onClick={closeModal}>
+              <button type="button" className="settings-btn settings-btn--ghost" onClick={closeModal}>
                 Cancel
               </button>
-              <button type="button" className={settingsBtnPrimary} onClick={addCard}>
+              <button type="button" className="settings-btn settings-btn--primary" onClick={addCard}>
                 Save card
               </button>
             </>
           }
         >
-          <label className={settingsField}>
+          <label className="settings-field">
             <span>Name on card</span>
             <input
-              className={settingsInput}
               value={cardForm.name}
               onChange={(event) =>
                 setCardForm((prev) => ({ ...prev, name: event.target.value }))
               }
             />
           </label>
-          <label className={settingsField}>
+          <label className="settings-field">
             <span>Card number</span>
             <input
-              className={settingsInput}
               inputMode="numeric"
               placeholder="4242 4242 4242 4242"
               value={cardForm.number}
@@ -996,11 +963,10 @@ export function SettingsPage() {
               }
             />
           </label>
-          <div className="grid grid-cols-2 gap-3">
-            <label className={settingsField}>
+          <div className="settings-field-grid">
+            <label className="settings-field">
               <span>Expiry</span>
               <input
-                className={settingsInput}
                 placeholder="MM/YY"
                 value={cardForm.expiry}
                 onChange={(event) =>
@@ -1008,10 +974,9 @@ export function SettingsPage() {
                 }
               />
             </label>
-            <label className={settingsField}>
+            <label className="settings-field">
               <span>CVC</span>
               <input
-                className={settingsInput}
                 inputMode="numeric"
                 value={cardForm.cvc}
                 onChange={(event) =>
@@ -1030,18 +995,18 @@ export function SettingsPage() {
           onClose={closeModal}
           footer={
             <>
-              <button type="button" className={settingsBtnGhost} onClick={closeModal}>
+              <button type="button" className="settings-btn settings-btn--ghost" onClick={closeModal}>
                 Not now
               </button>
-              <button type="button" className={settingsBtnPrimary} onClick={upgradePlan}>
+              <button type="button" className="settings-btn settings-btn--primary" onClick={upgradePlan}>
                 Confirm upgrade
               </button>
             </>
           }
         >
-          <div>
-            <p className="mb-2 text-[13px] font-650 text-ink">Includes:</p>
-            <ul className="grid gap-2 pl-[18px] text-[13.5px] text-body">
+          <div className="settings-upgrade-list">
+            <p>Includes:</p>
+            <ul>
               <li>500 monthly credits</li>
               <li>Private projects and custom domains</li>
               <li>Priority build queue</li>
@@ -1058,16 +1023,16 @@ export function SettingsPage() {
           onClose={closeModal}
           footer={
             <>
-              <button type="button" className={settingsBtnGhost} onClick={closeModal}>
+              <button type="button" className="settings-btn settings-btn--ghost" onClick={closeModal}>
                 Cancel
               </button>
-              <button type="button" className={settingsBtnPrimary} onClick={signOutOthers}>
+              <button type="button" className="settings-btn settings-btn--primary" onClick={signOutOthers}>
                 Sign out others
               </button>
             </>
           }
         >
-          <p className="mt-1 text-[13px] leading-[1.45] text-muted">
+          <p className="settings-modal__copy">
             This revokes {settings.security.sessions.filter((item) => !item.current).length} other
             active session
             {settings.security.sessions.filter((item) => !item.current).length === 1 ? '' : 's'}.
@@ -1082,12 +1047,12 @@ export function SettingsPage() {
           onClose={closeModal}
           footer={
             <>
-              <button type="button" className={settingsBtnGhost} onClick={closeModal}>
+              <button type="button" className="settings-btn settings-btn--ghost" onClick={closeModal}>
                 Cancel
               </button>
               <button
                 type="button"
-                className={settingsBtnDanger}
+                className="settings-btn settings-btn--danger"
                 onClick={deleteAccount}
               >
                 Delete account
@@ -1095,10 +1060,9 @@ export function SettingsPage() {
             </>
           }
         >
-          <label className={settingsField}>
+          <label className="settings-field">
             <span>Confirmation</span>
             <input
-              className={settingsInput}
               value={deleteConfirm}
               placeholder="DELETE"
               onChange={(event) => setDeleteConfirm(event.target.value)}

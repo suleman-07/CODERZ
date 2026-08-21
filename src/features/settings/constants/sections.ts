@@ -5,7 +5,6 @@ import {
   Palette,
   Shield,
   SlidersHorizontal,
-  Trash2,
   UserRound,
 } from 'lucide-react'
 
@@ -16,7 +15,6 @@ export type SettingsSectionId =
   | 'appearance'
   | 'billing'
   | 'security'
-  | 'delete-account'
 
 export interface SettingsSection {
   id: SettingsSectionId
@@ -41,13 +39,13 @@ export const SETTINGS_SECTIONS: SettingsSection[] = [
   {
     id: 'notifications',
     label: 'Notifications',
-    description: 'Choose what Coderz emails and alerts you about.',
+    description: 'Choose what Flokana emails and alerts you about.',
     icon: Bell,
   },
   {
     id: 'appearance',
     label: 'Appearance',
-    description: 'Density for the app shell.',
+    description: 'Theme and density for the app shell.',
     icon: Palette,
   },
   {
@@ -61,11 +59,5 @@ export const SETTINGS_SECTIONS: SettingsSection[] = [
     label: 'Security',
     description: 'Password, sessions, and account protection.',
     icon: Shield,
-  },
-  {
-    id: 'delete-account',
-    label: 'Delete account',
-    description: 'Permanently remove your workspace and project data.',
-    icon: Trash2,
   },
 ]

@@ -31,12 +31,7 @@ export function AppShellLayout() {
   }, [])
 
   return (
-    <div
-      className={cn(
-        'flex min-h-screen bg-app-shell text-ink max-960:flex-col',
-        isWorkspace && 'bg-[#f4f5f8]',
-      )}
-    >
+    <div className={cn('app-shell', isWorkspace && 'app-shell--workspace')}>
       {!isWorkspace ? (
         <AppSidebar
           collapsed={collapsed}
@@ -44,7 +39,7 @@ export function AppShellLayout() {
         />
       ) : null}
 
-      <main className="min-h-screen min-w-0 flex-1 dark:bg-canvas">
+      <main className="app-shell__main">
         <Outlet />
       </main>
 
